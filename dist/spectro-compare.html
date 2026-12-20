@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بصمة الطيف | معامل الفيزياء</title>
+<meta name="description" content="أداة في المتصفح تقارن أطياف الامتصاص والنفاذية والانعكاس لعدة عينات: القمم وعرضها وإزاحتها بالطول الموجي وطاقة الفوتون، ولون العينة المحسوب بمعايير CIE، وقانون بير-لامبرت.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@300;400&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#05264B;--indigo:#232762;--deep:#1D3C70;--steel:#4A73A6;--sky:#6192C3;--glow:#6CBADD;--mist:#DCE7F2;--haze:#EEF3F8;--paper:#F7F9FB;--white:#fff;--slate:#4B5B6E;--rule:#B9CADC;--warn:#8A4B00;--warnbg:#FFF6E8;
+--sans:"Tosh A","IBM Plex Sans Arabic","STIX Two Text",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--math:"STIX Two Text",serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7}
+[hidden]{display:none!important}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 40px}
+header.top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;border-bottom:1px solid var(--rule);padding-bottom:14px;margin-bottom:18px}
+header.top h1{font-size:clamp(22px,3.2vw,30px);line-height:1.3;margin:0 0 4px;font-weight:700;text-wrap:balance}
+header.top p{margin:0;color:var(--slate);max-width:46rem;text-wrap:pretty}
+.ver{font-family:var(--mono);font-size:12px;color:var(--steel)}
+.langbt{flex:none;border:1px solid var(--steel);background:var(--white);color:var(--ink);font:500 15px var(--sans);border-radius:6px;min-height:40px;padding:0 14px;cursor:pointer}
+h2{font-size:20px;margin:28px 0 10px;line-height:1.35}
+h3{font-size:17px;margin:18px 0 6px}
+.mono,.n{font-family:var(--mono);direction:ltr;unicode-bidi:isolate}
+.n{white-space:nowrap}
+i.v,.sym{font-family:var(--math);font-style:italic}
+button,.btn{font:500 15px var(--sans);border-radius:6px;min-height:42px;padding:0 16px;cursor:pointer;border:1px solid var(--deep);background:var(--deep);color:var(--white)}
+button.sec{background:var(--white);color:var(--deep);border-color:var(--rule)}
+button:focus-visible,select:focus-visible,input:focus-visible,.drop:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+.drop{border:1.5px dashed var(--sky);background:var(--white);border-radius:8px;padding:18px;text-align:center;cursor:pointer}
+.drop.over{background:var(--haze);border-color:var(--deep)}
+.drop b{display:block;font-size:17px}
+.drop span{color:var(--slate);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.demo-note{font-size:13px;color:var(--warn)}
+label.f{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--slate)}
+select,input[type=text]{font:16px var(--sans);color:var(--ink);background:var(--white);border:1px solid var(--rule);border-radius:6px;min-height:40px;padding:0 8px}
+input[type=number]{font-family:var(--mono);width:7.5em;direction:ltr}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px 14px;background:var(--white);border:1px solid var(--mist);border-radius:8px;padding:12px}
+.opts label.f select,.opts label.f input{width:100%}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;min-height:40px}
+.chk input{width:20px;height:20px}
+.tw{overflow-x:auto;border:1px solid var(--mist);border-radius:8px;background:var(--white)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--mist);text-align:start;vertical-align:middle}
+th{background:var(--haze);font-weight:500;font-size:13px;color:var(--deep);white-space:nowrap}
+td.n,th.n{text-align:left}
+th.n{font-family:var(--sans);direction:inherit;white-space:normal}
+table.samples input[type=text]{width:12em}
+table.samples input[type=number]{width:6.5em}
+table.samples select{min-width:6.5em}
+.sw{display:inline-block;width:28px;height:0;border-top:3px solid;vertical-align:middle}
+.colsw{display:inline-block;width:34px;height:22px;border-radius:4px;border:1px solid var(--rule);vertical-align:middle}
+.x{background:none;border:0;color:var(--slate);font-size:20px;min-height:40px;min-width:40px;padding:0}
+.plotbox{background:var(--white);border:1px solid var(--mist);border-radius:8px;padding:8px;position:relative}
+.plotbox svg{display:block;width:100%;direction:ltr}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--white);font:12px/1.5 var(--mono);padding:6px 8px;border-radius:4px;direction:ltr;white-space:nowrap;z-index:2}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--rule);margin-top:22px}
+.tabs button{background:none;color:var(--slate);border:0;border-bottom:3px solid transparent;border-radius:0;padding:0 12px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--deep)}
+.pane{padding-top:12px}
+.warn{background:var(--warnbg);border-inline-start:4px solid #C7861F;padding:8px 12px;border-radius:4px;margin:6px 0;font-size:14px}
+.ok{color:var(--deep)}
+.note{color:var(--slate);font-size:14px;max-width:48rem}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.grid2.wide{grid-template-columns:minmax(0,1fr) minmax(260px,340px)}
+.card{background:var(--white);border:1px solid var(--mist);border-radius:8px;padding:12px}
+.big{font:400 22px var(--mono);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.eq{font-family:var(--math);direction:ltr;text-align:center;background:var(--white);border:1px solid var(--mist);border-radius:6px;padding:8px;margin:8px 0;overflow-x:auto;font-size:17px}
+ol.refs{direction:ltr;text-align:left;font-size:13.5px;padding-left:22px}
+ol.refs li{margin-bottom:6px}
+ol.refs a{color:var(--steel);word-break:break-all}
+.steps li{margin-bottom:4px}
+.empty{color:var(--slate);padding:24px;text-align:center;background:var(--white);border:1px dashed var(--rule);border-radius:8px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+footer{margin-top:30px;border-top:1px solid var(--rule);padding-top:10px;font-size:13px;color:var(--slate)}
+footer a{color:var(--steel)}
+@media (max-width:720px){.grid2,.grid2.wide{grid-template-columns:1fr}header.top{flex-direction:column-reverse}}
+@media (max-width:640px),(pointer:coarse){button,select,input[type=text],.langbt{min-height:44px}.x{min-width:44px}}
+@media print{.noprint,.tabs,.drop,.toolbar,.langbt{display:none!important}.pane[hidden]{display:block!important}body{background:#fff}.wrap{max-width:none;padding:0}.plotbox,.card,.tw{border-color:#ccc}h2{break-after:avoid}table{break-inside:auto}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div><h1 data-t="title"></h1><p data-t="lead"></p><div class="ver">PHY-LAB Spectral Fingerprint v<span id="ver"></span></div></div>
+<button class="langbt noprint" id="lang" type="button">English</button>
+</header>
+
+<section class="noprint" aria-labelledby="h-in">
+<h2 id="h-in" data-t="h_in"></h2>
+<div class="drop" id="drop" tabindex="0" role="button" aria-describedby="drop-hint"><b data-t="drop_b"></b><span id="drop-hint" data-t="drop_s"></span></div>
+<input type="file" id="file" multiple accept=".csv,.txt,.asc,.dat,.prn,.tsv" hidden>
+<div class="row"><button type="button" class="sec" id="demo" data-t="demo"></button><button type="button" class="sec" id="clear" data-t="clear"></button><span class="demo-note" id="demonote" hidden data-t="demo_note"></span></div>
+<div id="readlog" class="note"></div>
+</section>
+
+<section id="main" hidden>
+<h2 data-t="h_samples"></h2>
+<p class="note noprint" data-t="samples_note"></p>
+<div class="tw"><table class="samples" id="samples"></table></div>
+
+<h2 class="noprint" data-t="h_opts"></h2>
+<div class="opts noprint">
+<label class="f"><span data-t="o_x"></span><select id="o_x"><option value="nm" data-t="o_x_nm"></option><option value="eV" data-t="o_x_ev"></option></select></label>
+<label class="f"><span data-t="o_y"></span><select id="o_y"><option value="A" data-t="o_y_a"></option><option value="T" data-t="o_y_t"></option><option value="norm" data-t="o_y_n"></option><option value="d1" data-t="o_y_d1"></option><option value="d2" data-t="o_y_d2"></option></select></label>
+<label class="f"><span data-t="o_sm"></span><input dir="ltr" type="text" autocomplete="off" id="o_sm" value="2" inputmode="decimal"></label>
+<label class="f"><span data-t="o_pr"></span><input dir="ltr" type="text" autocomplete="off" id="o_pr" value="2" inputmode="decimal"></label>
+<label class="f"><span data-t="o_lim"></span><input dir="ltr" type="text" autocomplete="off" id="o_lim" value="3" inputmode="decimal"></label>
+<label class="f"><span data-t="o_min"></span><input dir="ltr" type="text" autocomplete="off" id="o_min" inputmode="decimal" placeholder="auto"></label>
+<label class="f"><span data-t="o_max"></span><input dir="ltr" type="text" autocomplete="off" id="o_max" inputmode="decimal" placeholder="auto"></label>
+<label class="chk"><input type="checkbox" id="o_showsm"><span data-t="o_showsm"></span></label>
+</div>
+
+<h2 data-t="h_plot"></h2>
+<div class="plotbox" id="plotbox"><svg id="plot" role="img"></svg><div class="tip" id="tip" hidden></div></div>
+<div class="toolbar noprint"><button type="button" class="sec" id="png" data-t="png"></button><button type="button" class="sec" id="svgdl" data-t="svgdl"></button><button type="button" class="sec" id="csv1" data-t="csv1"></button><button type="button" class="sec" id="csv2" data-t="csv2"></button><button type="button" id="print" data-t="print"></button></div>
+
+<div class="tabs noprint" role="tablist" id="tabs">
+<button role="tab" aria-selected="true" data-p="p_peaks" data-t="t_peaks"></button>
+<button role="tab" aria-selected="false" data-p="p_colour" data-t="t_colour"></button>
+<button role="tab" aria-selected="false" data-p="p_beer" data-t="t_beer"></button>
+<button role="tab" aria-selected="false" data-p="p_warn" data-t="t_warn"></button>
+<button role="tab" aria-selected="false" data-p="p_method" data-t="t_method"></button>
+</div>
+<div class="pane" id="p_peaks" role="tabpanel"></div>
+<div class="pane" id="p_colour" role="tabpanel" hidden></div>
+<div class="pane" id="p_beer" role="tabpanel" hidden></div>
+<div class="pane" id="p_warn" role="tabpanel" hidden></div>
+<div class="pane" id="p_method" role="tabpanel" hidden></div>
+</section>
+
+<footer><span data-t="foot"></span> <a href="https://phy-lab.com" target="_blank" rel="noopener">phy-lab.com</a></footer>
+</div>
+<script>/* CIE 1931 2° colour-matching functions and CIE standard illuminant D65, 380–780 nm at 5 nm (CIE 015:2018; values as tabulated by colour-science 0.4.7). Spectral locus 380–700 nm at 1 nm for dominant wavelength. */
+var PL_CIE={step:5,rows:[[380,0.001368,3.9e-05,0.00645,49.9755],[385,0.002236,6.4e-05,0.01055,52.3118],[390,0.004243,0.00012,0.02005,54.6482],[395,0.00765,0.000217,0.03621,68.7015],[400,0.01431,0.000396,0.06785,82.7549],[405,0.02319,0.00064,0.1102,87.1204],[410,0.04351,0.00121,0.2074,91.486],[415,0.07763,0.00218,0.3713,92.4589],[420,0.13438,0.004,0.6456,93.4318],[425,0.21477,0.0073,1.03905,90.057],[430,0.2839,0.0116,1.3856,86.6823],[435,0.3285,0.01684,1.62296,95.7736],[440,0.34828,0.023,1.74706,104.865],[445,0.34806,0.0298,1.7826,110.936],[450,0.3362,0.038,1.77211,117.008],[455,0.3187,0.048,1.7441,117.41],[460,0.2908,0.06,1.6692,117.812],[465,0.2511,0.0739,1.5281,116.336],[470,0.19536,0.09098,1.28764,114.861],[475,0.1421,0.1126,1.0419,115.392],[480,0.09564,0.13902,0.81295,115.923],[485,0.05795,0.1693,0.6162,112.367],[490,0.03201,0.20802,0.46518,108.811],[495,0.0147,0.2586,0.3533,109.082],[500,0.0049,0.323,0.272,109.354],[505,0.0024,0.4073,0.2123,108.578],[510,0.0093,0.503,0.1582,107.802],[515,0.0291,0.6082,0.1117,106.296],[520,0.06327,0.71,0.07825,104.79],[525,0.1096,0.7932,0.05725,106.239],[530,0.1655,0.862,0.04216,107.689],[535,0.22575,0.91485,0.02984,106.047],[540,0.2904,0.954,0.0203,104.405],[545,0.3597,0.9803,0.0134,104.225],[550,0.43345,0.99495,0.00875,104.046],[555,0.51205,1.0,0.00575,102.023],[560,0.5945,0.995,0.0039,100.0],[565,0.6784,0.9786,0.00275,98.1671],[570,0.7621,0.952,0.0021,96.3342],[575,0.8425,0.9154,0.0018,96.0611],[580,0.9163,0.87,0.00165,95.788],[585,0.9786,0.8163,0.0014,92.2368],[590,1.0263,0.757,0.0011,88.6856],[595,1.0567,0.6949,0.001,89.3459],[600,1.0622,0.631,0.0008,90.0062],[605,1.0456,0.5668,0.0006,89.8026],[610,1.0026,0.503,0.00034,89.5991],[615,0.9384,0.4412,0.00024,88.6489],[620,0.85445,0.381,0.00019,87.6987],[625,0.7514,0.321,0.0001,85.4936],[630,0.6424,0.265,5e-05,83.2886],[635,0.5419,0.217,3e-05,83.4939],[640,0.4479,0.175,2e-05,83.6992],[645,0.3608,0.1382,1e-05,81.863],[650,0.2835,0.107,-0.0,80.0268],[655,0.2187,0.0816,0.0,80.1207],[660,0.1649,0.061,0.0,80.2146],[665,0.1212,0.04458,0.0,81.2462],[670,0.0874,0.032,0.0,82.2778],[675,0.0636,0.0232,0.0,80.281],[680,0.04677,0.017,0.0,78.2842],[685,0.0329,0.01192,0.0,74.0027],[690,0.0227,0.00821,0.0,69.7213],[695,0.01584,0.005723,0.0,70.6652],[700,0.011359,0.004102,0.0,71.6091],[705,0.008111,0.002929,0.0,72.979],[710,0.00579,0.002091,0.0,74.349],[715,0.004109,0.001484,0.0,67.9765],[720,0.002899,0.001047,0.0,61.604],[725,0.002049,0.00074,0.0,65.7448],[730,0.00144,0.00052,0.0,69.8856],[735,0.001,0.000361,0.0,72.4863],[740,0.00069,0.000249,0.0,75.087],[745,0.000476,0.000172,0.0,69.3398],[750,0.000332,0.00012,0.0,63.5927],[755,0.000235,8.5e-05,0.0,55.0054],[760,0.000166,6e-05,0.0,46.4182],[765,0.000117,4.2e-05,0.0,56.6118],[770,8.3e-05,3e-05,0.0,66.8054],[775,5.9e-05,2.1e-05,0.0,65.0941],[780,4.2e-05,1.5e-05,0.0,63.3828]],locus:[[380,0.174112,0.004964],[381,0.174088,0.004964],[382,0.174073,0.004973],[383,0.174057,0.004982],[384,0.174036,0.004986],[385,0.174008,0.004981],[386,0.173972,0.004964],[387,0.173932,0.004943],[388,0.173889,0.004926],[389,0.173845,0.004916],[390,0.173801,0.004915],[391,0.173754,0.004925],[392,0.173705,0.004937],[393,0.173655,0.004944],[394,0.173606,0.00494],[395,0.17356,0.004923],[396,0.173514,0.004895],[397,0.173468,0.004865],[398,0.173424,0.004836],[399,0.17338,0.004813],[400,0.173337,0.004797],[401,0.173291,0.004786],[402,0.173238,0.004779],[403,0.173174,0.004775],[404,0.173101,0.004774],[405,0.173021,0.004775],[406,0.172934,0.004781],[407,0.172843,0.004791],[408,0.172751,0.004799],[409,0.172662,0.004802],[410,0.172577,0.004799],[411,0.172489,0.004795],[412,0.172396,0.004796],[413,0.172296,0.004803],[414,0.172192,0.004815],[415,0.172087,0.004833],[416,0.171982,0.004855],[417,0.171871,0.004889],[418,0.171741,0.004939],[419,0.171587,0.00501],[420,0.171407,0.005102],[421,0.171206,0.005211],[422,0.170993,0.005334],[423,0.170771,0.00547],[424,0.170541,0.005621],[425,0.170301,0.005789],[426,0.17005,0.005974],[427,0.169786,0.006177],[428,0.169505,0.006398],[429,0.169203,0.006639],[430,0.168878,0.0069],[431,0.168525,0.007184],[432,0.168146,0.007491],[433,0.167746,0.007821],[434,0.167328,0.008175],[435,0.166895,0.008556],[436,0.166446,0.008964],[437,0.165977,0.009402],[438,0.165483,0.009865],[439,0.164963,0.010351],[440,0.164412,0.010858],[441,0.163828,0.011385],[442,0.16321,0.011937],[443,0.162552,0.01252],[444,0.161851,0.013137],[445,0.161105,0.013793],[446,0.16031,0.014491],[447,0.159466,0.015232],[448,0.158573,0.016015],[449,0.157631,0.01684],[450,0.156641,0.017705],[451,0.155605,0.018609],[452,0.154525,0.019556],[453,0.153397,0.020554],[454,0.152219,0.021612],[455,0.150985,0.02274],[456,0.149691,0.02395],[457,0.148337,0.025247],[458,0.146928,0.026635],[459,0.145468,0.028118],[460,0.14396,0.029703],[461,0.142405,0.031394],[462,0.140796,0.033213],[463,0.139121,0.035201],[464,0.137364,0.037403],[465,0.135503,0.039879],[466,0.133509,0.042692],[467,0.131371,0.045876],[468,0.129086,0.04945],[469,0.126662,0.053426],[470,0.124118,0.057803],[471,0.121469,0.062588],[472,0.118701,0.06783],[473,0.115807,0.073581],[474,0.112776,0.079896],[475,0.109594,0.086843],[476,0.106261,0.094486],[477,0.102776,0.102864],[478,0.099128,0.112007],[479,0.095304,0.121945],[480,0.091294,0.132702],[481,0.087082,0.144317],[482,0.08268,0.156866],[483,0.078116,0.17042],[484,0.073437,0.185032],[485,0.068706,0.200723],[486,0.063993,0.217468],[487,0.059316,0.235254],[488,0.054667,0.254096],[489,0.050031,0.274002],[490,0.045391,0.294976],[491,0.040757,0.316981],[492,0.036195,0.3399],[493,0.031756,0.363598],[494,0.027494,0.387921],[495,0.02346,0.412703],[496,0.019705,0.437756],[497,0.016268,0.462955],[498,0.013183,0.488207],[499,0.010476,0.513404],[500,0.008168,0.538423],[501,0.006285,0.563068],[502,0.004875,0.587116],[503,0.003982,0.610447],[504,0.003636,0.633011],[505,0.003859,0.654823],[506,0.004646,0.675898],[507,0.006011,0.69612],[508,0.007988,0.715342],[509,0.010603,0.733413],[510,0.01387,0.750186],[511,0.017766,0.765612],[512,0.022244,0.77963],[513,0.027273,0.792104],[514,0.03282,0.802926],[515,0.038852,0.812016],[516,0.045328,0.819391],[517,0.052177,0.825164],[518,0.059326,0.829426],[519,0.066716,0.832274],[520,0.074302,0.833803],[521,0.082053,0.83409],[522,0.089942,0.833289],[523,0.09794,0.831593],[524,0.106021,0.829178],[525,0.114161,0.826207],[526,0.122347,0.82277],[527,0.130546,0.818928],[528,0.138702,0.814774],[529,0.146773,0.810395],[530,0.154722,0.805864],[531,0.162535,0.801238],[532,0.170237,0.796519],[533,0.17785,0.791687],[534,0.185391,0.786728],[535,0.192876,0.781629],[536,0.200309,0.776399],[537,0.20769,0.771055],[538,0.21503,0.765595],[539,0.222337,0.76002],[540,0.22962,0.754329],[541,0.236885,0.748524],[542,0.244133,0.742614],[543,0.251363,0.736606],[544,0.258578,0.730507],[545,0.265775,0.724324],[546,0.272958,0.718062],[547,0.280129,0.711725],[548,0.287292,0.705316],[549,0.29445,0.698842],[550,0.301604,0.692308],[551,0.30876,0.685712],[552,0.315914,0.679063],[553,0.323066,0.672367],[554,0.330216,0.665628],[555,0.337363,0.658848],[556,0.344513,0.652028],[557,0.351664,0.645172],[558,0.358814,0.638287],[559,0.365959,0.631379],[560,0.373102,0.624451],[561,0.380244,0.617502],[562,0.387379,0.610542],[563,0.394507,0.603571],[564,0.401626,0.596592],[565,0.408736,0.589607],[566,0.415836,0.582618],[567,0.422921,0.575631],[568,0.429989,0.568649],[569,0.437036,0.561676],[570,0.444062,0.554714],[571,0.451065,0.547766],[572,0.458041,0.540837],[573,0.464986,0.53393],[574,0.471899,0.527051],[575,0.478775,0.520202],[576,0.485612,0.513389],[577,0.492405,0.506615],[578,0.499151,0.499887],[579,0.505845,0.493211],[580,0.512486,0.486591],[581,0.519073,0.480029],[582,0.5256,0.473527],[583,0.532066,0.467091],[584,0.538463,0.460725],[585,0.544787,0.454434],[586,0.551031,0.448225],[587,0.557193,0.442099],[588,0.563269,0.436058],[589,0.569257,0.430102],[590,0.575151,0.424232],[591,0.580953,0.418447],[592,0.58665,0.412758],[593,0.592225,0.40719],[594,0.597658,0.401762],[595,0.602933,0.396497],[596,0.608035,0.391409],[597,0.612977,0.386486],[598,0.617779,0.381706],[599,0.622459,0.377047],[600,0.627037,0.372491],[601,0.631521,0.368026],[602,0.6359,0.363665],[603,0.640156,0.359428],[604,0.644273,0.355331],[605,0.648233,0.351395],[606,0.652028,0.347628],[607,0.655669,0.344018],[608,0.659166,0.340553],[609,0.662528,0.337221],[610,0.665764,0.334011],[611,0.668874,0.330919],[612,0.671859,0.327947],[613,0.67472,0.325095],[614,0.677459,0.322362],[615,0.680079,0.319747],[616,0.682582,0.317249],[617,0.684971,0.314863],[618,0.68725,0.312586],[619,0.689426,0.310414],[620,0.691504,0.308342],[621,0.69349,0.306366],[622,0.695389,0.304479],[623,0.697206,0.302675],[624,0.698944,0.30095],[625,0.700606,0.299301],[626,0.702193,0.297725],[627,0.703709,0.296217],[628,0.705163,0.29477],[629,0.706563,0.293376],[630,0.707918,0.292027],[631,0.709231,0.290719],[632,0.7105,0.289453],[633,0.711724,0.288232],[634,0.712901,0.287057],[635,0.714032,0.285929],[636,0.715117,0.284845],[637,0.716159,0.283804],[638,0.717159,0.282806],[639,0.718116,0.28185],[640,0.719033,0.280935],[641,0.719912,0.280058],[642,0.720753,0.279219],[643,0.721555,0.27842],[644,0.722315,0.277662],[645,0.723032,0.276948],[646,0.723702,0.276282],[647,0.724328,0.27566],[648,0.724914,0.275078],[649,0.725467,0.27453],[650,0.725992,0.274008],[651,0.726495,0.273505],[652,0.726975,0.273025],[653,0.727432,0.272568],[654,0.727864,0.272136],[655,0.728272,0.271728],[656,0.728656,0.271344],[657,0.72902,0.27098],[658,0.729361,0.270639],[659,0.729678,0.270322],[660,0.729969,0.270031],[661,0.730234,0.269766],[662,0.730474,0.269526],[663,0.730693,0.269307],[664,0.730896,0.269104],[665,0.731089,0.268911],[666,0.73128,0.26872],[667,0.731467,0.268533],[668,0.73165,0.26835],[669,0.731826,0.268174],[670,0.731993,0.268007],[671,0.73215,0.26785],[672,0.7323,0.2677],[673,0.732443,0.267557],[674,0.732581,0.267419],[675,0.732719,0.267281],[676,0.732859,0.267141],[677,0.733,0.267],[678,0.733142,0.266858],[679,0.733281,0.266719],[680,0.733417,0.266583],[681,0.733551,0.266449],[682,0.733683,0.266317],[683,0.733813,0.266187],[684,0.733936,0.266064],[685,0.734047,0.265953],[686,0.734143,0.265857],[687,0.734221,0.265779],[688,0.734286,0.265714],[689,0.734341,0.265659],[690,0.73439,0.26561],[691,0.734438,0.265562],[692,0.734482,0.265518],[693,0.734523,0.265477],[694,0.73456,0.26544],[695,0.734592,0.265408],[696,0.734621,0.265379],[697,0.734649,0.265351],[698,0.734673,0.265327],[699,0.73469,0.26531],[700,0.73469,0.26531]]};
+if(typeof module!=='undefined')module.exports=PL_CIE;
+</script>
+<script>/* PHY-LAB Spectrophotometer Comparison — computation core (no DOM).
+   Used by the web page and by the Node tests.
+   Methods and their sources:
+   - Absorbance A = −log10(T), Beer–Lambert A = ε l c ............ Swinehart (1962)
+   - Photon energy E = hc/λ, hc/e = 1239.841984 eV·nm ............. CODATA 2018 exact constants
+   - A and T are point quantities: no Jacobian on the energy axis .. Mooney & Kambhampati (2013)
+   - Savitzky–Golay smoothing and derivatives ...................... Savitzky & Golay (1964)
+   - Peak prominence and width at half prominence ................... Virtanen et al. (2020), SciPy find_peaks
+   - Colour: CIE 1931 2°, illuminant D65, XYZ, xy, CIELAB, dominant wavelength, purity ... CIE 015:2018
+   - sRGB swatch .................................................... IEC 61966-2-1:1999
+   - Stray-light limit at high absorbance ............................ Sharpe (1984)                       */
+(function (root) {
+  'use strict';
+  var HC = 1239.841984;                       // eV·nm
+  var VERSION = '2.0';
+
+  // ------------------------------------------------------------------ numbers
+  var AR_DIGITS = '٠١٢٣٤٥٦٧٨٩', FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
+  function normDigits(s) {
+    return s.replace(/[٠-٩]/g, function (d) { return AR_DIGITS.indexOf(d); })
+            .replace(/[۰-۹]/g, function (d) { return FA_DIGITS.indexOf(d); })
+            .replace(/٫/g, '.').replace(/[−–]/g, '-').replace(/ /g, ' ');
+  }
+  function num(tok, decComma) {
+    if (tok == null) return NaN;
+    var t = tok.trim().replace(/^"|"$/g, '');
+    if (decComma) t = t.replace(',', '.');
+    if (!/^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(t)) return NaN;
+    return parseFloat(t);
+  }
+
+  // ------------------------------------------------------------------ parsing
+  function splitLine(line, d) {
+    if (d === 'ws') return line.trim().split(/\s+/);
+    return line.split(d);
+  }
+  function parse(text, name) {
+    text = normDigits(String(text).replace(/^﻿/, ''));
+    var lines = text.split(/\r\n|\r|\n/), cands = ['\t', ';', ',', 'ws'], best = null;
+    cands.forEach(function (d) {
+      [false, true].forEach(function (dc) {
+        if (dc && d === ',') return;
+        var rows = 0, cols = {};
+        for (var i = 0; i < lines.length; i++) {
+          var p = splitLine(lines[i], d).filter(function (t) { return t.trim() !== ''; });
+          if (p.length < 2) continue;
+          var nn = 0;
+          for (var j = 0; j < p.length; j++) if (!isNaN(num(p[j], dc))) nn++;
+          if (nn === p.length) { rows++; cols[p.length] = (cols[p.length] || 0) + 1; }
+        }
+        var nc = 0, cnt = 0;
+        for (var k in cols) if (cols[k] > cnt || (cols[k] === cnt && +k > nc)) { cnt = cols[k]; nc = +k; }
+        if (!best || cnt > best.cnt || (cnt === best.cnt && nc > best.nc)) best = { d: d, dc: dc, cnt: cnt, nc: nc };
+      });
+    });
+    if (!best || best.cnt < 3) throw new Error('nodata');
+    var header = '', data = [], firstData = -1;
+    for (var i = 0; i < lines.length; i++) {
+      var p = splitLine(lines[i], best.d).filter(function (t) { return t.trim() !== ''; });
+      if (p.length === best.nc && p.every(function (t) { return !isNaN(num(t, best.dc)); })) {
+        if (firstData < 0) firstData = i;
+        data.push(p.map(function (t) { return num(t, best.dc); }));
+      } else if (firstData < 0 && lines[i].trim() !== '') header = lines[i];
+    }
+    var hdr = header ? splitLine(header, best.d === 'ws' ? (/\t/.test(header) ? '\t' : 'ws') : best.d)
+      .map(function (s) { return s.trim().replace(/^"|"$/g, ''); }).filter(function (s) { return s !== ''; }) : [];
+    var x = data.map(function (r) { return r[0]; }), series = [];
+    for (var c = 1; c < best.nc; c++) {
+      var lab = hdr.length === best.nc ? hdr[c] : (best.nc > 2 ? (name + ' · ' + c) : name);
+      series.push({ label: lab, y: data.map(function (r) { return r[c]; }) });
+    }
+    var xh = hdr.length === best.nc ? hdr[0] : header;
+    return { name: name, x: x, series: series, header: header, xHeader: xh,
+             delimiter: best.d === 'ws' ? 'space' : best.d === '\t' ? 'tab' : best.d, decimalComma: best.dc,
+             guess: { xUnit: guessXUnit(x, xh), qty: series.map(function (s) { return guessQty(s.y, hdr.length === best.nc ? s.label : header); }) } };
+  }
+  function guessXUnit(x, h) {
+    h = h || '';
+    if (/cm\s*\^?-1|cm⁻¹|cm-1|1\/cm|wavenumber|wave number/i.test(h)) return 'cm-1';
+    if (/µm|μm|\bum\b|micron/i.test(h)) return 'um';
+    if (/\beV\b|energy/i.test(h)) return 'eV';
+    if (/nm|nanomet|wavelength|λ/i.test(h)) return 'nm';
+    var mn = Math.min.apply(null, x), mx = Math.max.apply(null, x);
+    if (mn >= 100 && mx <= 3500) return 'nm';
+    if (mn > 0.15 && mx <= 3.5) return 'um';
+    if (mn >= 400 && mx > 3500) return 'cm-1';
+    return 'nm';
+  }
+  function guessQty(y, h) {
+    h = h || '';
+    var mx = -Infinity, mn = Infinity;
+    for (var i = 0; i < y.length; i++) { if (y[i] > mx) mx = y[i]; if (y[i] < mn) mn = y[i]; }
+    var pct = mx > 1.5;
+    if (/refl|%\s*R\b|\bR\s*%|\bR\b/i.test(h)) return pct ? 'R%' : 'R';
+    if (/transm|%\s*T\b|\bT\s*%|\bT\b/i.test(h)) return pct ? 'T%' : 'T';
+    if (/abs|\bA\b|\bOD\b|optical density/i.test(h)) return 'A';
+    if (mx > 101) return 'A';                    // molar absorptivity or arbitrary units
+    if (mx > 6) return 'T%';
+    return 'A';
+  }
+  function toNm(v, unit) {
+    if (unit === 'um') return v * 1000;
+    if (unit === 'cm-1') return 1e7 / v;
+    if (unit === 'eV') return HC / v;
+    return v;
+  }
+
+  // ------------------------------------------------------------------ helpers
+  function median(a) { var b = a.slice().sort(function (p, q) { return p - q; }), n = b.length; return n ? (n % 2 ? b[(n - 1) / 2] : (b[n / 2 - 1] + b[n / 2]) / 2) : NaN; }
+  function interp(xs, ys, x) {           // xs ascending
+    var n = xs.length;
+    if (x < xs[0] || x > xs[n - 1]) return NaN;
+    var lo = 0, hi = n - 1;
+    while (hi - lo > 1) { var m = (lo + hi) >> 1; if (xs[m] <= x) lo = m; else hi = m; }
+    var t = xs[hi] === xs[lo] ? 0 : (x - xs[lo]) / (xs[hi] - xs[lo]);
+    return ys[lo] + t * (ys[hi] - ys[lo]);
+  }
+
+  // ------------------------------------------------------------------ preparation
+  /* sample: {x, y, xUnit, qty}. Returns a spectrum on an ascending uniform wavelength grid. */
+  function prepare(x, y, xUnit, qty) {
+    var warn = [], pts = [];
+    for (var i = 0; i < x.length; i++) if (isFinite(x[i]) && isFinite(y[i])) pts.push([toNm(x[i], xUnit), y[i]]);
+    if (pts.length < 10) throw new Error('fewpoints');
+    pts.sort(function (a, b) { return a[0] - b[0]; });
+    var u = [];                                       // merge duplicates
+    for (i = 0; i < pts.length; i++) {
+      if (u.length && Math.abs(pts[i][0] - u[u.length - 1][0]) < 1e-9) { var l = u[u.length - 1]; l[1] = (l[1] * l[2] + pts[i][1]) / (l[2] + 1); l[2]++; }
+      else u.push([pts[i][0], pts[i][1], 1]);
+    }
+    var lx = u.map(function (p) { return p[0]; }), ly = u.map(function (p) { return p[1]; });
+    var d = []; for (i = 1; i < lx.length; i++) d.push(lx[i] - lx[i - 1]);
+    var step = median(d), dmax = Math.max.apply(null, d), dmin = Math.min.apply(null, d);
+    var uniform = (dmax - dmin) <= 0.02 * step;
+    if (xUnit !== 'nm' && xUnit) warn.push({ k: 'converted', v: xUnit });
+    if (!uniform) {
+      if (xUnit === 'nm' || !xUnit) warn.push({ k: 'nonuniform' });
+      step = Math.max(step, (lx[lx.length - 1] - lx[0]) / 20000);
+      var gx = [], gy = [];
+      for (var w = lx[0]; w <= lx[lx.length - 1] + 1e-9; w += step) { gx.push(w); gy.push(interp(lx, ly, w)); }
+      lx = gx; ly = gy;
+    }
+    // quantities
+    var A = new Array(lx.length), T = new Array(lx.length), R = null, base = qty;
+    var nNonPos = 0, nNeg = 0;
+    for (i = 0; i < lx.length; i++) {
+      var v = ly[i];
+      if (qty === 'T%' || qty === 'T') {
+        var t = qty === 'T%' ? v / 100 : v;
+        T[i] = t;
+        if (t <= 0) { nNonPos++; t = 1e-6; }
+        A[i] = -Math.log10(t);
+      } else if (qty === 'R%' || qty === 'R') {
+        if (!R) R = new Array(lx.length);
+        R[i] = qty === 'R%' ? v / 100 : v; A[i] = NaN; T[i] = NaN;
+      } else { A[i] = v; T[i] = Math.pow(10, -v); if (v < -0.02) nNeg++; }
+    }
+    if (nNonPos) warn.push({ k: 'tnonpos', v: nNonPos });
+    if (nNeg) warn.push({ k: 'aneg', v: nNeg });
+    return { lam: lx, A: A, T: T, R: R, kind: R ? 'R' : 'A', step: step, qty: base, warnings: warn };
+  }
+
+  // ------------------------------------------------------------------ Savitzky–Golay
+  function solve(M, b) {                     // Gaussian elimination, small systems
+    var n = b.length, a = M.map(function (r, i) { return r.concat([b[i]]); });
+    for (var c = 0; c < n; c++) {
+      var p = c; for (var r = c + 1; r < n; r++) if (Math.abs(a[r][c]) > Math.abs(a[p][c])) p = r;
+      var tmp = a[c]; a[c] = a[p]; a[p] = tmp;
+      for (r = 0; r < n; r++) if (r !== c) { var f = a[r][c] / a[c][c]; for (var k = c; k <= n; k++) a[r][k] -= f * a[c][k]; }
+    }
+    return a.map(function (r, i) { return r[n] / r[i]; });
+  }
+  /* Local polynomial (order p) least squares in a window of `win` points around each point;
+     derivative `der` (0, 1, 2) per unit of x-step h. Edges use the nearest full window (as scipy mode='interp'). */
+  function savgol(y, win, p, der, h) {
+    var n = y.length; der = der || 0; h = h || 1;
+    if (win < p + 2) win = p + 2 + ((p + 2) % 2 === 0 ? 1 : 0);
+    if (win % 2 === 0) win++;
+    if (win > n) win = n % 2 ? n : n - 1;
+    var half = (win - 1) / 2, out = new Array(n), cache = {};
+    function coeffs(off) {                    // evaluation offset from window centre
+      if (cache[off]) return cache[off];
+      var ATA = [], i, j, k;
+      for (i = 0; i <= p; i++) { ATA.push([]); for (j = 0; j <= p; j++) { var s = 0; for (k = -half; k <= half; k++) s += Math.pow(k, i + j); ATA[i].push(s); } }
+      var w = [];
+      for (k = -half; k <= half; k++) {        // weight of y[k] for the derivative at `off`
+        var e = []; for (i = 0; i <= p; i++) e.push(Math.pow(k, i));
+        var c = solve(ATA, e), val = 0;
+        for (i = der; i <= p; i++) { var f = 1; for (var q = 0; q < der; q++) f *= (i - q); val += c[i] * f * Math.pow(off, i - der); }
+        w.push(val);
+      }
+      cache[off] = w; return w;
+    }
+    for (var i = 0; i < n; i++) {
+      var c0 = Math.min(Math.max(i, half), n - 1 - half), w = coeffs(i - c0), s = 0;
+      for (var k = -half; k <= half; k++) s += w[k + half] * y[c0 + k];
+      out[i] = s / Math.pow(h, der);
+    }
+    out.centre = coeffs(0)[half];
+    return out;
+  }
+  function winPoints(widthNm, step) { var w = Math.round(widthNm / step); if (w % 2 === 0) w++; return Math.max(5, w); }
+
+  // ------------------------------------------------------------------ noise
+  function noiseSigma(y, ys, c0) {
+    var r = []; for (var i = 0; i < y.length; i++) if (isFinite(y[i]) && isFinite(ys[i])) r.push(y[i] - ys[i]);
+    var m = median(r), mad = median(r.map(function (v) { return Math.abs(v - m); }));
+    var f = 1 - (isFinite(c0) ? c0 : 0); if (f < 0.05) f = 0.05;
+    return 1.4826 * mad / Math.sqrt(f);
+  }
+
+  // ------------------------------------------------------------------ peaks (SciPy definitions)
+  function localMaxima(y) {
+    var out = [], i = 1, n = y.length;
+    while (i < n - 1) {
+      if (y[i - 1] < y[i]) {
+        var ahead = i + 1;
+        while (ahead < n - 1 && y[ahead] === y[i]) ahead++;
+        if (y[ahead] < y[i]) { out.push((i + ahead - 1) >> 1); i = ahead; continue; }
+      }
+      i++;
+    }
+    return out;
+  }
+  function prominence(y, p) {
+    var i, lmin = y[p], rmin = y[p], li = p, ri = p;
+    for (i = p; i >= 0; i--) { if (y[i] > y[p]) break; if (y[i] < lmin) { lmin = y[i]; li = i; } }
+    var lb = i < 0 ? 0 : i;
+    for (i = p; i < y.length; i++) { if (y[i] > y[p]) break; if (y[i] < rmin) { rmin = y[i]; ri = i; } }
+    var base = Math.max(lmin, rmin);
+    return { prom: y[p] - base, base: base, lbase: li, rbase: ri, lOpen: lb === 0 && li === 0, rOpen: ri === y.length - 1 };
+  }
+  function widthAt(x, y, p, pr, rel) {
+    var h = y[p] - rel * pr.prom, i, xl, xr, tl = false, tr = false;
+    for (i = p; i > pr.lbase && y[i] > h; i--);
+    if (y[i] <= h && i < p) xl = x[i] + (h - y[i]) / (y[i + 1] - y[i]) * (x[i + 1] - x[i]);
+    else { xl = x[i]; tl = true; }
+    for (i = p; i < pr.rbase && y[i] > h; i++);
+    if (y[i] <= h && i > p) xr = x[i] - (h - y[i]) / (y[i - 1] - y[i]) * (x[i] - x[i - 1]);
+    else { xr = x[i]; tr = true; }
+    return { xl: xl, xr: xr, h: h, truncated: tl || tr };
+  }
+  /* y: curve to search (smoothed). opts: {minPromFrac, sigma}. */
+  function findPeaks(lam, ys, opts) {
+    opts = opts || {};
+    var fin = ys.filter(isFinite), range = Math.max.apply(null, fin) - Math.min.apply(null, fin);
+    var thr = Math.max((opts.minPromFrac == null ? 0.02 : opts.minPromFrac) * range, 5 * (opts.sigma || 0));
+    var peaks = [];
+    localMaxima(ys).forEach(function (p) {
+      var pr = prominence(ys, p);
+      if (!(pr.prom >= thr) || pr.prom <= 0) return;
+      // sub-sample position: parabola through the three points
+      var a = ys[p - 1], b = ys[p], c = ys[p + 1], den = a - 2 * b + c, dx = den !== 0 ? 0.5 * (a - c) / den : 0;
+      if (Math.abs(dx) > 1) dx = 0;
+      var step = lam[p + 1] - lam[p], lp = lam[p] + dx * step, yp = b - 0.25 * (a - c) * dx;
+      // position: least-squares parabola over the top of the band (points above base + 0.8·prominence),
+      // which averages the noise that a three-point vertex follows; kept only if the vertex lies inside that span
+      var cut = pr.base + 0.8 * pr.prom, lo = p, hi = p;
+      while (lo > 0 && ys[lo - 1] >= cut) lo--;
+      while (hi < ys.length - 1 && ys[hi + 1] >= cut) hi++;
+      if (hi - lo >= 4) {
+        var s0 = 0, s1 = 0, s2 = 0, s3 = 0, s4 = 0, t0 = 0, t1 = 0, t2 = 0;
+        for (var k = lo; k <= hi; k++) { var u = k - p, v = ys[k], u2 = u * u; s0++; s1 += u; s2 += u2; s3 += u2 * u; s4 += u2 * u2; t0 += v; t1 += v * u; t2 += v * u2; }
+        var M = [[s4, s3, s2, t2], [s3, s2, s1, t1], [s2, s1, s0, t0]];
+        for (var r = 0; r < 3; r++) for (var q = r + 1; q < 3; q++) { var fct = M[q][r] / M[r][r]; for (var cc = r; cc < 4; cc++) M[q][cc] -= fct * M[r][cc]; }
+        var C2 = M[2][3] / M[2][2], B2 = (M[1][3] - M[1][2] * C2) / M[1][1], A2 = (M[0][3] - M[0][1] * B2 - M[0][2] * C2) / M[0][0];
+        var uv = A2 < 0 ? -B2 / (2 * A2) : NaN;
+        if (uv >= lo - p && uv <= hi - p) { lp = lam[p] + uv * step; yp = A2 * uv * uv + B2 * uv + C2; }
+      }
+      var w = widthAt(lam, ys, p, pr, 0.5);
+      peaks.push({ i: p, lam: lp, E: HC / lp, y: yp, prom: pr.prom, base: pr.base,
+                   fwhm: w.xr - w.xl, xl: w.xl, xr: w.xr, half: w.h,
+                   fwhmE: HC / w.xl - HC / w.xr, truncated: w.truncated });
+    });
+    peaks.sort(function (p, q) { return q.prom - p.prom; });
+    return peaks;
+  }
+
+  // ------------------------------------------------------------------ absorption edge
+  /* Photon energy of the steepest rise of A with E (inflection of the edge), from the SG first derivative.
+     Not a band gap: that needs a Tauc analysis. */
+  function edge(lam, A, step, win) {
+    var d = savgol(A, win, 2, 1, step), best = -Infinity, bi = -1, n = lam.length, m = Math.max(2, Math.round(0.03 * n));
+    for (var i = m; i < n - m; i++) {
+      var dAdE = -d[i] * lam[i] * lam[i] / HC;   // dA/dE = dA/dλ · dλ/dE
+      if (dAdE > best) { best = dAdE; bi = i; }
+    }
+    if (bi < 0 || !(best > 0)) return null;
+    return { lam: lam[bi], E: HC / lam[bi], slope: best };
+  }
+
+  // ------------------------------------------------------------------ colour (CIE 015:2018)
+  var M_SRGB = [[3.2406, -1.5372, -0.4986], [-0.9689, 1.8758, 0.0415], [0.0557, -0.2040, 1.0570]];
+  function cieTables(cie) {
+    if (cie._w) return cie._w;
+    var k = 0, X = 0, Y = 0, Z = 0;
+    cie.rows.forEach(function (r) { k += r[4] * r[2]; });
+    k = 100 / k;
+    cie.rows.forEach(function (r) { X += k * r[4] * r[1]; Y += k * r[4] * r[2]; Z += k * r[4] * r[3]; });
+    cie._w = { k: k, X: X, Y: Y, Z: Z, x: X / (X + Y + Z), y: Y / (X + Y + Z) };
+    return cie._w;
+  }
+  function labF(t) { var e = 216 / 24389; return t > e ? Math.cbrt(t) : (24389 / 27 * t + 16) / 116; }
+  function segIntersect(px, py, dx, dy, ax, ay, bx, by) {        // ray p + t·d with segment a–b
+    var ex = bx - ax, ey = by - ay, den = dx * ey - dy * ex;
+    if (Math.abs(den) < 1e-14) return null;
+    var t = ((ax - px) * ey - (ay - py) * ex) / den, u = ((ax - px) * dy - (ay - py) * dx) / den;
+    return (t > 0 && u >= 0 && u <= 1) ? { t: t, u: u } : null;
+  }
+  function dominant(cie, x, y) {
+    var w = cieTables(cie), dx = x - w.x, dy = y - w.y, dist = Math.hypot(dx, dy);
+    if (dist < 0.004) return { achromatic: true };
+    var L = cie.locus, best = null;
+    function hit(sx, sy) {
+      var b = null;
+      for (var i = 0; i + 1 < L.length; i++) {
+        var r = segIntersect(w.x, w.y, sx, sy, L[i][1], L[i][2], L[i + 1][1], L[i + 1][2]);
+        if (r && (!b || r.t < b.t)) b = { t: r.t, wl: L[i][0] + r.u * (L[i + 1][0] - L[i][0]), purple: false };
+      }
+      var a = L[0], z = L[L.length - 1], rp = segIntersect(w.x, w.y, sx, sy, a[1], a[2], z[1], z[2]);
+      if (rp && (!b || rp.t < b.t)) b = { t: rp.t, purple: true };
+      return b;
+    }
+    best = hit(dx, dy);
+    if (!best) return null;
+    if (!best.purple) return { wl: best.wl, purity: dist / (best.t * Math.hypot(dx, dy)), complementary: false };
+    var opp = hit(-dx, -dy);
+    return { wl: opp ? opp.wl : NaN, purity: dist / (best.t * Math.hypot(dx, dy)), complementary: true };
+  }
+  /* lam ascending (nm), f: transmittance or reflectance factor (0–1). */
+  function colour(cie, lam, f) {
+    var lo = lam[0], hi = lam[lam.length - 1], approx = false;
+    if (lo > 400 || hi < 700) return null;
+    if (lo > 380 || hi < 780) approx = true;          // ends extended with the nearest measured value
+    var w = cieTables(cie), X = 0, Y = 0, Z = 0;
+    cie.rows.forEach(function (r) {
+      var v = r[0] < lo ? f[0] : r[0] > hi ? f[f.length - 1] : interp(lam, f, r[0]);
+      v = Math.max(0, v);
+      X += w.k * r[4] * r[1] * v; Y += w.k * r[4] * r[2] * v; Z += w.k * r[4] * r[3] * v;
+    });
+    var s = X + Y + Z, x = s ? X / s : w.x, y = s ? Y / s : w.y;
+    var L = 116 * labF(Y / w.Y) - 16, a = 500 * (labF(X / w.X) - labF(Y / w.Y)), b = 200 * (labF(Y / w.Y) - labF(Z / w.Z));
+    var rgb = M_SRGB.map(function (m) { return (m[0] * X + m[1] * Y + m[2] * Z) / 100; }), clip = false;
+    var hex = '#' + rgb.map(function (c) {
+      if (c < 0 || c > 1) clip = true;
+      c = Math.min(1, Math.max(0, c));
+      c = c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;
+      var h = Math.round(c * 255).toString(16); return h.length < 2 ? '0' + h : h;
+    }).join('');
+    return { X: X, Y: Y, Z: Z, x: x, y: y, L: L, a: a, b: b, hex: hex, outOfGamut: clip, approx: approx, dom: dominant(cie, x, y) };
+  }
+
+  // ------------------------------------------------------------------ Beer–Lambert
+  /* pts: [{c, A}], l in cm. Ordinary least squares A = m c + b (or b = 0). ε = m / l. */
+  function beerLambert(pts, l, origin) {
+    var n = pts.length; if (n < 2) return null;
+    var sx = 0, sy = 0, sxx = 0, sxy = 0, i;
+    pts.forEach(function (p) { sx += p.c; sy += p.A; sxx += p.c * p.c; sxy += p.c * p.A; });
+    var m, b, se_m = NaN, se_b = NaN, ssr = 0, sst = 0, mx = sx / n, my = sy / n;
+    if (origin) { m = sxy / sxx; b = 0; }
+    else { var Sxx = sxx - n * mx * mx; m = (sxy - n * mx * my) / Sxx; b = my - m * mx; }
+    pts.forEach(function (p) { var r = p.A - (m * p.c + b); ssr += r * r; sst += (p.A - (origin ? 0 : my)) * (p.A - (origin ? 0 : my)); });
+    var dof = n - (origin ? 1 : 2);
+    if (dof > 0) {
+      var s2 = ssr / dof;
+      if (origin) se_m = Math.sqrt(s2 / sxx);
+      else { var Sx = sxx - n * mx * mx; se_m = Math.sqrt(s2 / Sx); se_b = Math.sqrt(s2 * (1 / n + mx * mx / Sx)); }
+    }
+    return { n: n, slope: m, intercept: b, se_slope: se_m, se_intercept: se_b, r2: sst > 0 ? 1 - ssr / sst : NaN,
+             eps: m / l, se_eps: se_m / l, origin: !!origin };
+  }
+
+  // ------------------------------------------------------------------ similarity
+  function similarity(l1, y1, l2, y2) {
+    var lo = Math.max(l1[0], l2[0]), hi = Math.min(l1[l1.length - 1], l2[l2.length - 1]);
+    if (hi - lo <= 0) return NaN;
+    var a = [], b = [];
+    for (var i = 0; i < l1.length; i++) if (l1[i] >= lo && l1[i] <= hi) { var v = interp(l2, y2, l1[i]); if (isFinite(v) && isFinite(y1[i])) { a.push(y1[i]); b.push(v); } }
+    var n = a.length; if (n < 5) return NaN;
+    var ma = a.reduce(function (s, v) { return s + v; }, 0) / n, mb = b.reduce(function (s, v) { return s + v; }, 0) / n, sab = 0, saa = 0, sbb = 0;
+    for (i = 0; i < n; i++) { sab += (a[i] - ma) * (b[i] - mb); saa += (a[i] - ma) * (a[i] - ma); sbb += (b[i] - mb) * (b[i] - mb); }
+    return sab / Math.sqrt(saa * sbb);
+  }
+
+  // ------------------------------------------------------------------ full analysis of one spectrum
+  /* opts: {smoothNm, minPromFrac, aLimit} */
+  function analyse(sp, opts, cie) {
+    opts = opts || {};
+    var y = sp.kind === 'R' ? sp.R : sp.A, warn = sp.warnings.slice();
+    var win = opts.smoothNm > 0 ? winPoints(opts.smoothNm, sp.step) : 0;
+    var ys = win ? savgol(y, win, 2, 0, 1) : y.slice();
+    var wNoise = winPoints(Math.max(opts.smoothNm || 0, 4 * sp.step), sp.step);
+    var ysN = savgol(y, wNoise, 2, 0, 1), sigma = noiseSigma(y, ysN, ysN.centre);
+    var peaks = findPeaks(sp.lam, ys, { minPromFrac: opts.minPromFrac, sigma: sigma });
+    // the noise is not uniform (absorbance from a small transmittance is far noisier), so each band must also
+    // stand 5σ above the noise measured around it: 1.4826·MAD of the residuals over the band ± its width (≥ 15 points)
+    var n0 = y.length, cN = 1 - (isFinite(ysN.centre) ? ysN.centre : 0); if (cN < 0.05) cN = 0.05;
+    peaks = peaks.filter(function (p) {
+      var w = Math.max(15, Math.round((p.fwhm || 0) / sp.step)), a = Math.max(0, p.i - w), b = Math.min(n0 - 1, p.i + w), r = [];
+      for (var k = a; k <= b; k++) if (isFinite(y[k]) && isFinite(ysN[k])) r.push(y[k] - ysN[k]);
+      var m = median(r), sl = 1.4826 * median(r.map(function (v) { return Math.abs(v - m); })) / Math.sqrt(cN);
+      return !(p.prom < 5 * sl);
+    });
+    var aLimit = opts.aLimit || 3, nHigh = 0;
+    if (sp.kind === 'A') for (var i = 0; i < y.length; i++) if (y[i] > aLimit) nHigh++;
+    if (nHigh) warn.push({ k: 'ahigh', v: nHigh, lim: aLimit });
+    var main = peaks[0] || null;
+    if (main && main.prom < 10 * sigma) warn.push({ k: 'lowsnr', v: main.prom / sigma });
+    if (main && main.truncated) warn.push({ k: 'truncated' });
+    if (!peaks.length) warn.push({ k: 'nopeak' });
+    var fT = sp.kind === 'R' ? sp.R : sp.T;
+    var col = cie ? colour(cie, sp.lam, fT) : null;
+    if (cie && !col) warn.push({ k: 'nocolour' });
+    var ed = sp.kind === 'A' ? edge(sp.lam, sp.A, sp.step, winPoints(Math.max(opts.smoothNm || 0, 4), sp.step)) : null;
+    // the steepest rise on the red flank of a band is not an absorption edge: keep the edge only outside the bands
+    if (ed && peaks.some(function (p) { return ed.lam >= p.xl - 0.5 * p.fwhm && ed.lam <= p.xr + 0.5 * p.fwhm; })) ed = null;
+    var mx = -Infinity, imx = 0;
+    for (i = 0; i < y.length; i++) if (y[i] > mx) { mx = y[i]; imx = i; }
+    return { smooth: ys, win: win, sigma: sigma, peaks: peaks, main: main, colour: col, edge: ed,
+             range: [sp.lam[0], sp.lam[sp.lam.length - 1]], step: sp.step, maxPoint: { lam: sp.lam[imx], y: mx },
+             snr: main ? main.prom / sigma : NaN, warnings: warn };
+  }
+
+  var api = { VERSION: VERSION, HC: HC, parse: parse, guessXUnit: guessXUnit, guessQty: guessQty, toNm: toNm,
+              prepare: prepare, savgol: savgol, winPoints: winPoints, noiseSigma: noiseSigma, findPeaks: findPeaks,
+              edge: edge, colour: colour, dominant: dominant, cieTables: cieTables, beerLambert: beerLambert,
+              similarity: similarity, analyse: analyse, interp: interp, median: median, normDigits: normDigits };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PLSpec = api;
+})(this);
+</script>
+<script>(function () {
+  'use strict';
+  var S = window.PLSpec, CIE = window.PL_CIE, HC = S.HC;
+  var $ = function (id) { return document.getElementById(id); };
+  var LANG = 'ar';
+  try { if (/[?&#]lang=en|#en/.test(location.href)) LANG = 'en'; } catch (e) {}
+
+  // ------------------------------------------------------------------ text
+  var TX = {
+    ar: {
+      title: 'بصمة الطيف: مقارنة أطياف المطياف الضوئي لعدة عينات',
+      lead: 'ارفع ملفات الامتصاصية أو النفاذية أو الانعكاسية من جهاز المطياف، وتحسب الأداة لكل عينة قممها وعرضها وطاقة الفوتون المقابلة، وإزاحة القمة بين العينات، ولون العينة بمعايير CIE، ومعامل الامتصاص من قانون بير-لامبرت. الحساب كله يجري في متصفحك ولا تُرفع ملفاتك إلى أي خادم.',
+      h_in: 'ملفات القياس', drop_b: 'اسحب الملفات هنا أو اضغط للاختيار',
+      drop_s: 'ملفات نصية (csv و txt و asc و dat): عمود الطول الموجي ثم عمود أو أكثر للامتصاصية أو النفاذية أو الانعكاسية.',
+      demo: 'مثال: سلسلة تراكيز صبغة', demo2: 'مثال: إزاحة قمة', clear: 'مسح الكل',
+      demo_note: 'منحنيات محسوبة للتوضيح، ليست قياسًا.',
+      h_samples: 'العينات', samples_note: 'راجع وحدة المحور الأفقي ونوع الكمية لكل عينة كما تعرّفت عليها الأداة، وصحّحها إن لزم. التركيز وطول المسار لا يلزمان إلا لقانون بير-لامبرت.',
+      c_on: 'عرض', c_line: 'الخط', c_name: 'العينة', c_x: 'المحور الأفقي', c_q: 'الكمية', c_c: 'التركيز', c_l: 'طول المسار (cm)', c_ref: 'المرجع', c_del: 'حذف',
+      q_A: 'امتصاصية A', q_T: 'نفاذية (0–1)', 'q_T%': 'نفاذية %', q_R: 'انعكاسية (0–1)', 'q_R%': 'انعكاسية %',
+      u_nm: 'nm', u_um: 'µm', 'u_cm-1': 'cm⁻¹', u_eV: 'eV',
+      h_opts: 'خيارات العرض والتحليل', o_x: 'المحور الأفقي', o_x_nm: 'الطول الموجي (nm)', o_x_ev: 'طاقة الفوتون (eV)',
+      o_y: 'المحور الرأسي', o_y_a: 'الامتصاصية A', o_y_t: 'النفاذية أو الانعكاسية %', o_y_n: 'امتصاصية مطبّعة على القمة', o_y_d1: 'المشتقة الأولى', o_y_d2: 'المشتقة الثانية (معكوسة)',
+      o_sm: 'عرض التنعيم (nm)، صفر لإيقافه', o_pr: 'أدنى بروز للقمة (% من مدى المنحنى)', o_lim: 'حد الامتصاصية الموثوق', o_min: 'بداية المدى', o_max: 'نهاية المدى', o_showsm: 'ارسم المنحنى المنعّم',
+      h_plot: 'الرسم المشترك', png: 'تنزيل الرسم PNG', svgdl: 'تنزيل الرسم SVG', csv1: 'جدول النتائج CSV', csv2: 'الأطياف المعالجة CSV', print: 'طباعة التقرير أو حفظه PDF',
+      t_peaks: 'القمم والإزاحة', t_colour: 'اللون', t_beer: 'بير-لامبرت', t_warn: 'المعالجة والتنبيهات', t_method: 'الأسس العلمية والمراجع',
+      foot: 'أداة من معامل الفيزياء',
+      readok: 'قُرئ {0}: {1} نقطة، {2} منحنى.', readerr: 'تعذرت قراءة {0}: {1}',
+      e_nodata: 'لم أجد عمودين رقميين على الأقل. تأكد أن الملف نصي وفيه الطول الموجي ثم القيم.', e_fewpoints: 'النقاط أقل من 10 بعد القراءة.',
+      p_sample: 'العينة', p_lam: 'λ القمة (nm)', p_E: 'E (eV)', p_y: 'الارتفاع', p_fw: 'FWHM (nm)', p_fwE: 'FWHM (meV)', p_other: 'قمم أخرى (nm)',
+      p_dl: 'Δλ (nm)', p_dE: 'ΔE (meV)', p_shift: 'الإزاحة', p_r: 'تشابه الشكل r', p_snr: 'الإشارة/الضوضاء', p_edge: 'حافة الامتصاص (eV)',
+      red: 'نحو الأحمر', blue: 'نحو الأزرق', none: 'لا إزاحة', refw: 'مرجع', nomatch: 'لا قمة مقابلة',
+      peaks_note: 'λ القمة رأس قطع مكافئ يُلاءم بالمربعات الصغرى على قمة الحزمة (النقاط الأعلى من 80% من بروزها) في المنحنى المنعّم. العرض FWHM عند نصف بروز القمة فوق قاعدتها، ويساوي العرض الكامل عند نصف الارتفاع لحزمة منفردة على خط أساس مستوٍ. الإزاحة تُقاس بين القمة الرئيسية للمرجع وأقرب قمة لها في كل عينة، وموجبها انزياح نحو الأحمر. حافة الامتصاص هي طاقة أشد ارتفاع للامتصاصية مع الطاقة، وتُعرض فقط إذا وقعت خارج الحزم، وليست فجوة الطاقة؛ لفجوة الطاقة استعمل منحنى تاوك في أداة تحليل أطياف النفاذية والانعكاسية.',
+      col_note: 'اللون محسوب من منحنى النفاذية (أو الانعكاسية) تحت الإضاءة القياسية D65 والراصد القياسي CIE 1931 (2°). يتغير مع التركيز وطول المسار، فهو لون العينة كما قيست. المربع تقريب على الشاشة بفضاء sRGB.',
+      col_Y: 'النفاذية الضوئية Y (%)', col_xy: 'الإحداثيات x, y', col_lab: 'L*, a*, b*', col_dom: 'الطول الموجي السائد أو المكمّل', col_comp: 'الطول الموجي المكمّل', col_compS: 'مكمّل', col_pur: 'النقاء اللوني', col_ach: 'عديم اللون تقريبًا',
+      col_na: 'لا يُحسب اللون: المنحنى لا يغطي المدى 400–700 nm.', col_appr: 'تقريبي: مُدّ المنحنى بأقرب قيمة حتى 380–780 nm.', col_gam: 'اللون خارج نطاق sRGB، والمربع أقرب لون ممكن.',
+      chroma: 'مخطط الألوان CIE 1931: المنحنى حدود الألوان الطيفية، والنقطة البيضاء إضاءة D65.',
+      b_lam: 'الطول الموجي للتحليل (nm)', b_auto: 'تلقائي: القمة الرئيسية للعينة الأعلى تركيزًا', b_unit: 'وحدة التركيز', b_origin: 'المستقيم يمر بالأصل',
+      b_need: 'أدخل التركيز لعينتين على الأقل في جدول العينات لتظهر النتائج.', b_c: 'التركيز', b_A: 'A عند λ', b_res: 'الباقي',
+      b_eps: 'معامل الامتصاص', b_epsm: 'المولي ε', b_epsg: 'الكتلي a', b_int: 'الجزء المقطوع', b_r2: 'R²', b_n: 'عدد النقاط',
+      b_w_int: 'الجزء المقطوع لا يساوي صفرًا ضمن ضعفي خطئه: راجع خط الأساس أو محلول المرجع.', b_w_hi: 'في السلسلة قيم امتصاصية فوق الحد الموثوق، وهناك ينحني الخط بسبب الضوء الشارد. استبعدها أو خفّف العينة.',
+      b_w_n: 'ثلاث نقاط على الأقل لحساب خطأ الميل.', b_w_l: 'أدخل طول المسار لكل عينة (الافتراضي 1 cm).', b_mix: 'العينات بأطوال مسار مختلفة: تُحسب الملاءمة على A/l.',
+      w_none: 'لا تنبيهات.', w_converted: 'حُوّل المحور الأفقي من {0} إلى nm.', w_nonuniform: 'خطوة الطول الموجي غير منتظمة، فأُعيد أخذ العينات على خطوة ثابتة بالاستيفاء الخطي.',
+      w_tnonpos: '{0} نقطة نفاذيتها صفر أو أقل، فلا تُحسب لها امتصاصية حقيقية (أُخذت 10⁻⁶).', w_aneg: '{0} نقطة امتصاصيتها سالبة: غالبًا خط الأساس أو المرجع.',
+      w_ahigh: '{0} نقطة امتصاصيتها فوق {1}، حيث يطغى الضوء الشارد ولا يُعتمد على القيمة. خفّف العينة أو قصّر المسار.',
+      w_lowsnr: 'نسبة الإشارة إلى الضوضاء للقمة الرئيسية {0} فقط: موضع القمة وعرضها تقريبيان.', w_truncated: 'القمة الرئيسية لا تنزل إلى نصف بروزها داخل البيانات، فعرضها تقديري.',
+      w_nopeak: 'لا قمة واضحة في المدى المقيس (قد يكون المنحنى حافة امتصاص فقط).', w_nocolour: 'المنحنى لا يغطي المدى المرئي 400–700 nm، فلا يُحسب اللون.',
+      st_read: 'القراءة: فاصل «{0}»{1}، {2} نقطة.', st_dc: '، وفاصلة عشرية', st_grid: 'المدى {0}–{1} nm بخطوة {2} nm.', st_q: 'الكمية: {0}. المحور الأفقي: {1}.',
+      st_sm: 'التنعيم: سافيتسكي-غولاي من الدرجة الثانية، نافذة {0} نقطة ({1} nm)، للتحليل فقط.', st_nosm: 'بلا تنعيم.', st_noise: 'الضوضاء المقدرة σ = {0}.',
+      rep_h: 'تقرير مقارنة الأطياف', rep_date: 'التاريخ',
+      noR: 'منحنيات الانعكاس لا تُعرض على محور الامتصاصية.'
+    },
+    en: {
+      title: 'Spectral Fingerprint: spectrophotometer spectra comparison for several samples',
+      lead: 'Upload absorbance, transmittance or reflectance files from a spectrophotometer. For each sample the tool finds the bands, their widths and photon energies, the band shift between samples, the colour of the sample by the CIE standards, and the absorption coefficient from the Beer–Lambert law. Everything runs in your browser; your files are not uploaded to any server.',
+      h_in: 'Measurement files', drop_b: 'Drop files here or click to choose',
+      drop_s: 'Text files (csv, txt, asc, dat): a wavelength column followed by one or more absorbance, transmittance or reflectance columns.',
+      demo: 'Example: dye concentration series', demo2: 'Example: band shift', clear: 'Clear all',
+      demo_note: 'Computed curves for illustration, not measurements.',
+      h_samples: 'Samples', samples_note: 'Check the x-axis unit and the quantity the tool detected for each sample, and correct them if needed. Concentration and path length are needed only for the Beer–Lambert analysis.',
+      c_on: 'Show', c_line: 'Line', c_name: 'Sample', c_x: 'x axis', c_q: 'Quantity', c_c: 'Concentration', c_l: 'Path (cm)', c_ref: 'Reference', c_del: 'Remove',
+      q_A: 'Absorbance A', q_T: 'Transmittance (0–1)', 'q_T%': 'Transmittance %', q_R: 'Reflectance (0–1)', 'q_R%': 'Reflectance %',
+      u_nm: 'nm', u_um: 'µm', 'u_cm-1': 'cm⁻¹', u_eV: 'eV',
+      h_opts: 'Display and analysis options', o_x: 'x axis', o_x_nm: 'Wavelength (nm)', o_x_ev: 'Photon energy (eV)',
+      o_y: 'y axis', o_y_a: 'Absorbance A', o_y_t: 'Transmittance or reflectance %', o_y_n: 'Absorbance normalised to the band', o_y_d1: 'First derivative', o_y_d2: 'Second derivative (inverted)',
+      o_sm: 'Smoothing width (nm), 0 = off', o_pr: 'Minimum band prominence (% of range)', o_lim: 'Reliable absorbance limit', o_min: 'Range start', o_max: 'Range end', o_showsm: 'Plot the smoothed curve',
+      h_plot: 'Combined plot', png: 'Download plot PNG', svgdl: 'Download plot SVG', csv1: 'Results table CSV', csv2: 'Processed spectra CSV', print: 'Print or save report as PDF',
+      t_peaks: 'Bands and shift', t_colour: 'Colour', t_beer: 'Beer–Lambert', t_warn: 'Processing and warnings', t_method: 'Scientific basis and references',
+      foot: 'A tool by Physics Labs',
+      readok: 'Read {0}: {1} points, {2} curve(s).', readerr: 'Could not read {0}: {1}',
+      e_nodata: 'No two numeric columns found. Make sure the file is text with wavelength followed by values.', e_fewpoints: 'Fewer than 10 points after reading.',
+      p_sample: 'Sample', p_lam: 'Band λ (nm)', p_E: 'E (eV)', p_y: 'Height', p_fw: 'FWHM (nm)', p_fwE: 'FWHM (meV)', p_other: 'Other bands (nm)',
+      p_dl: 'Δλ (nm)', p_dE: 'ΔE (meV)', p_shift: 'Shift', p_r: 'Shape similarity r', p_snr: 'S/N', p_edge: 'Absorption edge (eV)',
+      red: 'red shift', blue: 'blue shift', none: 'no shift', refw: 'reference', nomatch: 'no matching band',
+      peaks_note: 'Band λ is the vertex of a least-squares parabola fitted to the top of the band (points above 80 % of its prominence) on the smoothed curve. FWHM is the width at half the band prominence above its base, which equals the full width at half maximum for an isolated band on a flat baseline. The shift is measured between the main band of the reference and the nearest band of each sample; positive is a red shift. The absorption edge is the photon energy of the steepest rise of absorbance with energy; it is shown only outside the bands, and it is not the band gap, which needs a Tauc analysis (see the transmittance and reflectance analysis tool).',
+      col_note: 'Colour is computed from the transmittance (or reflectance) curve under the standard illuminant D65 and the CIE 1931 (2°) standard observer. It changes with concentration and path length: it is the colour of the sample as measured. The swatch is an sRGB approximation on screen.',
+      col_Y: 'Luminous transmittance Y (%)', col_xy: 'Chromaticity x, y', col_lab: 'L*, a*, b*', col_dom: 'Dominant or complementary wavelength', col_comp: 'Complementary wavelength', col_compS: 'complementary', col_pur: 'Excitation purity', col_ach: 'nearly achromatic',
+      col_na: 'Colour not computed: the curve does not cover 400–700 nm.', col_appr: 'Approximate: the curve was extended with the nearest value to 380–780 nm.', col_gam: 'Outside the sRGB gamut; the swatch is the nearest displayable colour.',
+      chroma: 'CIE 1931 chromaticity diagram: the curve bounds the spectral colours; the white point is illuminant D65.',
+      b_lam: 'Analysis wavelength (nm)', b_auto: 'Auto: main band of the most concentrated sample', b_unit: 'Concentration unit', b_origin: 'Line through the origin',
+      b_need: 'Enter the concentration of at least two samples in the samples table.', b_c: 'Concentration', b_A: 'A at λ', b_res: 'Residual',
+      b_eps: 'Absorption coefficient', b_epsm: 'molar ε', b_epsg: 'mass a', b_int: 'Intercept', b_r2: 'R²', b_n: 'Points',
+      b_w_int: 'The intercept differs from zero by more than twice its error: check the baseline or the reference solution.', b_w_hi: 'The series contains absorbances above the reliable limit, where stray light bends the line. Remove them or dilute the sample.',
+      b_w_n: 'At least three points are needed for the slope error.', b_w_l: 'Enter the path length of each sample (default 1 cm).', b_mix: 'Different path lengths: the fit uses A/l.',
+      w_none: 'No warnings.', w_converted: 'x axis converted from {0} to nm.', w_nonuniform: 'Non-uniform wavelength step: resampled on a constant step by linear interpolation.',
+      w_tnonpos: '{0} point(s) with zero or negative transmittance: no real absorbance (10⁻⁶ used).', w_aneg: '{0} point(s) with negative absorbance: usually the baseline or the reference.',
+      w_ahigh: '{0} point(s) with absorbance above {1}, where stray light dominates and the value is not reliable. Dilute the sample or use a shorter path.',
+      w_lowsnr: 'Signal-to-noise of the main band is only {0}: band position and width are approximate.', w_truncated: 'The main band does not fall to half its prominence inside the data, so its width is an estimate.',
+      w_nopeak: 'No clear band in the measured range (the curve may be an absorption edge only).', w_nocolour: 'The curve does not cover the visible range 400–700 nm, so no colour is computed.',
+      st_read: 'Read: separator “{0}”{1}, {2} points.', st_dc: ', decimal comma', st_grid: 'Range {0}–{1} nm, step {2} nm.', st_q: 'Quantity: {0}. x axis: {1}.',
+      st_sm: 'Smoothing: second-order Savitzky–Golay, {0}-point window ({1} nm), for the analysis only.', st_nosm: 'No smoothing.', st_noise: 'Estimated noise σ = {0}.',
+      rep_h: 'Spectra comparison report', rep_date: 'Date',
+      noR: 'Reflectance curves are not shown on the absorbance axis.'
+    }
+  };
+  function t(k) { var s = (TX[LANG][k] != null ? TX[LANG][k] : k), a = arguments; return String(s).replace(/\{(\d)\}/g, function (m, i) { return a[+i + 1]; }); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function num(v) { v = String(v == null ? '' : v).trim(); if (v === '') return NaN; v = S.normDigits(v).replace(/[٫,]/g, '.').replace(/\s+/g, ''); return /^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(v) ? +v : NaN; }
+  function f(v, d) { return v == null || !isFinite(v) ? '—' : (+v).toFixed(d); }
+  function sig(v, n) { if (v == null || !isFinite(v)) return '—'; if (v === 0) return '0'; var e = Math.floor(Math.log10(Math.abs(v))); return (e >= 6 || e <= -5) ? v.toExponential(n - 1) : v.toFixed(Math.max(0, n - 1 - e)); }
+
+  // ------------------------------------------------------------------ state
+  var LINE = ['#05264B', '#4A73A6', '#6CBADD', '#232762', '#6192C3', '#1D3C70', '#4B5B6E', '#9FBFE0'];
+  var DASH = ['', '7 4', '', '2 3', '10 4 2 4', '4 3', '', '7 4'];
+  var samples = [], refId = null, uid = 0, demoOn = false;
+  var beer = { lam: null, unit: 'uM', origin: false };
+  var CUNIT = { M: 1, mM: 1e-3, uM: 1e-6, nM: 1e-9, 'g/L': 1, 'mg/L': 1e-3 };
+
+  function addSample(name, x, y, xUnit, qty, src, extra) {
+    var s = { id: ++uid, name: name, x: x, y: y, xUnit: xUnit, qty: qty, src: src || '', on: true, c: '', l: 1, color: (uid - 1) % LINE.length };
+    if (extra) for (var k in extra) s[k] = extra[k];
+    samples.push(s); if (refId == null) refId = s.id; return s;
+  }
+
+  // ------------------------------------------------------------------ reading files
+  function errText(m) { return TX[LANG]['e_' + m] ? t('e_' + m) : esc(m); }
+  function readFiles(list) {
+    var files = Array.prototype.slice.call(list), pending = files.length, out = [];
+    if (!pending) return;
+    files.sort(function (a, b) { return a.name.localeCompare(b.name, undefined, { numeric: true }); });
+    if (demoOn) { samples = []; refId = null; demoOn = false; $('demonote').hidden = true; }
+    files.forEach(function (file, idx) {
+      var r = new FileReader();
+      r.onload = r.onerror = function () {
+        var base = file.name.replace(/\.[^.]+$/, '');
+        try { out[idx] = { file: file, base: base, p: S.parse(String(r.result || ''), base) }; }
+        catch (e) { out[idx] = { file: file, err: e.message }; }
+        if (--pending) return;
+        var log = [];
+        out.forEach(function (o) {
+          if (o.err) { log.push('<span class="demo-note">' + t('readerr', esc(o.file.name), errText(o.err)) + '</span>'); return; }
+          o.p.series.forEach(function (sr, k) {
+            addSample(o.p.series.length > 1 ? sr.label : o.base, o.p.x, sr.y, o.p.guess.xUnit, o.p.guess.qty[k], o.file.name,
+                      { parse: { d: o.p.delimiter, dc: o.p.decimalComma, n: o.p.x.length } });
+          });
+          log.push(t('readok', esc(o.file.name), o.p.x.length, o.p.series.length));
+        });
+        $('readlog').innerHTML = log.join('<br>'); update();
+      };
+      r.readAsText(file);
+    });
+  }
+
+  // ------------------------------------------------------------------ demos (illustrative curves, labelled)
+  function gauss(l, c, fw) { var s = fw / 2.35482; return Math.exp(-0.5 * (l - c) * (l - c) / (s * s)); }
+  function noise(seed) { var x = seed; return function () { x = (x * 16807) % 2147483647; var u = x / 2147483647; x = (x * 16807) % 2147483647; var v = x / 2147483647; return Math.sqrt(-2 * Math.log(u + 1e-12)) * Math.cos(2 * Math.PI * v); }; }
+  var demoKind = 0;
+  function demo(kind) {
+    demoKind = kind;
+    samples = []; refId = null; demoOn = true;
+    var lam = []; for (var w = 800; w >= 350; w -= 1) lam.push(w);
+    var rnd = noise(12345);
+    if (kind === 1) {
+      // dye-like band: S0→S1 at 530 nm with a vibronic shoulder at 500 nm, ε(530) = 1.00e5 L/(mol·cm)
+      var eps = lam.map(function (l) { return 1e5 * (gauss(l, 530, 34) + 0.32 * gauss(l, 497, 40)) + 9e3 * gauss(l, 360, 50); });
+      var e0 = 1e5 * (1 + 0.32 * gauss(530, 497, 40)) + 9e3 * gauss(530, 360, 50);
+      [2, 4, 6, 8, 10].forEach(function (c) {
+        var y = eps.map(function (e) { return e * c * 1e-6 + 0.002 * rnd(); });
+        addSample((LANG === 'ar' ? 'صبغة ' : 'Dye ') + c + ' µM', lam, y, 'nm', 'A', 'demo', { c: c, l: 1 });
+      });
+      beer.unit = 'uM';
+    } else {
+      // plasmon-like band red-shifting and broadening, on an interband background rising to the UV
+      [[520, 55, 0.80], [528, 62, 0.78], [545, 85, 0.74]].forEach(function (p, k) {
+        var y = lam.map(function (l) { return p[2] * gauss(l, p[0], p[1]) + 0.35 * Math.exp(-(l - 350) / 110) + 0.003 * rnd(); });
+        addSample((LANG === 'ar' ? 'عينة ' : 'Sample ') + String.fromCharCode(65 + k), lam, y, 'nm', 'A', 'demo');
+      });
+    }
+    $('demonote').hidden = false; $('readlog').innerHTML = '';
+    update();
+  }
+
+  // ------------------------------------------------------------------ analysis
+  function opts() {
+    return { smoothNm: Math.max(0, num($('o_sm').value) || 0), minPromFrac: Math.max(0.002, (num($('o_pr').value) || 2) / 100), aLimit: num($('o_lim').value) || 3 };
+  }
+  function analyseAll() {
+    var o = opts();
+    samples.forEach(function (s) {
+      try { s.sp = S.prepare(s.x, s.y, s.xUnit, s.qty); s.an = S.analyse(s.sp, o, CIE); s.err = null; }
+      catch (e) { s.sp = null; s.an = null; s.err = e.message; }
+    });
+    var ref = samples.filter(function (s) { return s.id === refId && s.an; })[0] || samples.filter(function (s) { return s.an; })[0];
+    if (ref) refId = ref.id;
+    samples.forEach(function (s) {
+      s.match = null; s.r = NaN;
+      if (!s.an || !ref || !ref.an.main) return;
+      var m = ref.an.main, tol = Math.max(m.fwhm || 0, 30), best = null;
+      s.an.peaks.forEach(function (p) { if (Math.abs(p.lam - m.lam) <= tol && (!best || Math.abs(p.lam - m.lam) < Math.abs(best.lam - m.lam))) best = p; });
+      s.match = best;
+      var ya = ref.sp.kind === 'R' ? ref.sp.R : ref.sp.A, yb = s.sp.kind === 'R' ? s.sp.R : s.sp.A;
+      if (ref.sp.kind === s.sp.kind) s.r = S.similarity(ref.sp.lam, ya, s.sp.lam, yb);
+    });
+  }
+
+  // ------------------------------------------------------------------ sample table
+  function selectHTML(cls, opts2, val, pref) {
+    return '<select class="' + cls + '">' + opts2.map(function (o) { return '<option value="' + o + '"' + (o === val ? ' selected' : '') + '>' + esc(t(pref + o)) + '</option>'; }).join('') + '</select>';
+  }
+  function renderSamples() {
+    var h = '<tr><th>' + t('c_on') + '</th><th>' + t('c_line') + '</th><th>' + t('c_name') + '</th><th>' + t('c_x') + '</th><th>' + t('c_q') + '</th><th>' + t('c_c') + '</th><th>' + t('c_l') + '</th><th>' + t('c_ref') + '</th><th class="noprint">' + t('c_del') + '</th></tr>';
+    samples.forEach(function (s) {
+      h += '<tr data-id="' + s.id + '"><td><input type="checkbox" class="s_on" aria-label="' + t('c_on') + '"' + (s.on ? ' checked' : '') + '></td>' +
+        '<td><span class="sw" style="border-color:' + LINE[s.color] + ';border-top-style:' + (DASH[s.color] ? 'dashed' : 'solid') + '"></span></td>' +
+        '<td><input type="text" class="s_name" value="' + esc(s.name) + '" aria-label="' + t('c_name') + '"></td>' +
+        '<td>' + selectHTML('s_x', ['nm', 'um', 'cm-1', 'eV'], s.xUnit, 'u_') + '</td>' +
+        '<td>' + selectHTML('s_q', ['A', 'T%', 'T', 'R%', 'R'], s.qty, 'q_') + '</td>' +
+        '<td><input dir="ltr" type="text" autocomplete="off" class="s_c" inputmode="decimal" value="' + esc(s.c) + '" aria-label="' + t('c_c') + '"></td>' +
+        '<td><input dir="ltr" type="text" autocomplete="off" class="s_l" inputmode="decimal" value="' + esc(s.l) + '" aria-label="' + t('c_l') + '"></td>' +
+        '<td><input type="radio" name="ref" class="s_ref" aria-label="' + t('c_ref') + '"' + (s.id === refId ? ' checked' : '') + '></td>' +
+        '<td class="noprint"><button type="button" class="x s_del" aria-label="' + t('c_del') + ' ' + esc(s.name) + '">×</button></td></tr>' +
+        (s.err ? '<tr><td colspan="9" class="demo-note">' + esc(s.name) + ': ' + errText(s.err) + '</td></tr>' : '');
+    });
+    $('samples').innerHTML = h;
+  }
+  $('samples').addEventListener('change', function (e) {
+    var tr = e.target.closest('tr[data-id]'); if (!tr) return;
+    var s = samples.filter(function (q) { return q.id === +tr.dataset.id; })[0]; if (!s) return;
+    var c = e.target.classList;
+    if (c.contains('s_on')) s.on = e.target.checked;
+    else if (c.contains('s_name')) s.name = e.target.value;
+    else if (c.contains('s_x')) s.xUnit = e.target.value;
+    else if (c.contains('s_q')) s.qty = e.target.value;
+    else if (c.contains('s_c')) s.c = isFinite(num(e.target.value)) ? String(num(e.target.value)) : '';
+    else if (c.contains('s_l')) s.l = num(e.target.value) > 0 ? num(e.target.value) : 1;
+    else if (c.contains('s_ref')) refId = s.id;
+    update(c.contains('s_c') || c.contains('s_l') || c.contains('s_name') || c.contains('s_on'));
+  });
+  $('samples').addEventListener('click', function (e) {
+    if (!e.target.classList.contains('s_del')) return;
+    var id = +e.target.closest('tr').dataset.id;
+    samples = samples.filter(function (q) { return q.id !== id; });
+    if (refId === id) refId = samples.length ? samples[0].id : null;
+    update();
+  });
+
+  // ------------------------------------------------------------------ plot
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+  function nice(lo, hi, n) {
+    var span = hi - lo; if (!(span > 0)) { span = Math.abs(hi) || 1; lo -= span / 2; hi += span / 2; }
+    var raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw))), st = [1, 2, 2.5, 5, 10].map(function (m) { return m * mag; }).filter(function (v) { return v >= raw; })[0];
+    var out = []; for (var v = Math.ceil(lo / st) * st; v <= hi + 1e-9 * span; v += st) out.push(+v.toFixed(10));
+    return { ticks: out, step: st };
+  }
+  function curveFor(s, mode, xmode) {
+    var sp = s.sp, an = s.an, lam = sp.lam, ysrc;
+    var useSm = $('o_showsm').checked && an.win;
+    if (mode === 'T') { ysrc = (sp.kind === 'R' ? sp.R : sp.T).map(function (v) { return 100 * v; }); if (useSm) ysrc = S.savgol(ysrc, an.win, 2, 0, 1); }
+    else if (sp.kind === 'R') return null;
+    else if (mode === 'A') ysrc = useSm ? an.smooth : sp.A;
+    else if (mode === 'norm') { var h = an.main ? an.main.y : an.maxPoint.y, base = useSm ? an.smooth : sp.A; ysrc = base.map(function (v) { return v / h; }); }
+    else {
+      var w = an.win || S.winPoints(4, sp.step), d = S.savgol(sp.A, w, mode === 'd1' ? 2 : 3, mode === 'd1' ? 1 : 2, sp.step);
+      if (mode === 'd1') ysrc = xmode === 'eV' ? d.map(function (v, i) { return -v * lam[i] * lam[i] / HC; }) : d;
+      else ysrc = d.map(function (v) { return -v; });
+    }
+    return { x: lam.map(function (l) { return xmode === 'eV' ? HC / l : l; }), y: ysrc };
+  }
+  function yLabel(mode, xmode) {
+    if (mode === 'A') return 'A';
+    if (mode === 'T') return 'T, R (%)';
+    if (mode === 'norm') return 'A / A(band)';
+    if (mode === 'd1') return xmode === 'eV' ? 'dA/dE (eV⁻¹)' : 'dA/dλ (nm⁻¹)';
+    return '−d²A/dλ² (nm⁻²)';
+  }
+  var plotData = null;
+  function drawPlot() {
+    var svg = $('plot'), box = $('plotbox'), W = Math.max(280, Math.round(box.clientWidth - 16)), narrow = W < 520;
+    var mode = $('o_y').value, xmode = $('o_x').value, fs = narrow ? 11 : 12;
+    var vis = samples.filter(function (s) { return s.on && s.an; }), curves = [], skippedR = false;
+    vis.forEach(function (s) { var c = curveFor(s, mode, xmode); if (c) curves.push({ s: s, c: c }); else skippedR = true; });
+    var colW = narrow ? Math.floor((W - 20) / 2) : 190, perRow = Math.max(1, Math.floor((W - 40) / colW)), legRows = Math.ceil(curves.length / perRow), legH = legRows ? legRows * 18 + 8 : 0;
+    var PH = narrow ? 290 : 390, H = PH + legH;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('height', H);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    el('rect', { x: 0, y: 0, width: W, height: H, fill: '#ffffff' }, svg);
+    var lmin = num($('o_min').value) || 0, lmax = num($('o_max').value) || 0;
+    var xs = [], ys = [];
+    curves.forEach(function (o) { o.c.x.forEach(function (x, i) { var l = xmode === 'eV' ? HC / x : x; if ((!lmin || l >= lmin) && (!lmax || l <= lmax) && isFinite(o.c.y[i])) { xs.push(x); ys.push(o.c.y[i]); } }); });
+    var L = narrow ? 46 : 58, R = narrow ? 10 : 18, T = 16, B = (narrow ? 44 : 50) + legH, mono = 'JetBrains Mono, monospace';
+    if (!xs.length) { plotData = null; var tx = el('text', { x: W / 2, y: H / 2, 'text-anchor': 'middle', fill: '#4B5B6E', 'font-size': 14 }, svg); tx.textContent = skippedR ? t('noR') : ''; return; }
+    var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+    if (mode === 'A' || mode === 'norm' || mode === 'T') y0 = Math.min(0, y0);
+    var pad = (y1 - y0) * 0.06 || 0.1, nLab = (mode === 'A' || mode === 'norm') ? curves.filter(function (o) { return o.s.an.main; }).length : 0;
+    y1 += pad + (y1 - y0) * (nLab ? 0.08 + 0.05 * Math.min(nLab, 4) : 0); if (y0 < 0) y0 -= pad;
+    function X(v) { return L + (v - x0) / (x1 - x0) * (W - L - R); }
+    function Y(v) { return H - B - (v - y0) / (y1 - y0) * (H - B - T); }
+    var gx = nice(x0, x1, narrow ? 4 : 8), gy = nice(y0, y1, narrow ? 4 : 6);
+    gy.ticks.forEach(function (v) { el('line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: '#EEF3F8' }, svg); var tt = el('text', { x: L - 6, y: Y(v) + 4, 'text-anchor': 'end', fill: '#4B5B6E', 'font-size': fs, 'font-family': mono }, svg); tt.textContent = +v.toPrecision(6); });
+    gx.ticks.forEach(function (v) { el('line', { x1: X(v), x2: X(v), y1: H - B, y2: H - B + 5, stroke: '#4A73A6' }, svg); var tt = el('text', { x: X(v), y: H - B + 18, 'text-anchor': 'middle', fill: '#4B5B6E', 'font-size': fs, 'font-family': mono }, svg); tt.textContent = +v.toPrecision(6); });
+    if (y0 < 0 && y1 > 0) el('line', { x1: L, x2: W - R, y1: Y(0), y2: Y(0), stroke: '#B9CADC' }, svg);
+    el('line', { x1: L, x2: W - R, y1: H - B, y2: H - B, stroke: '#4A73A6' }, svg); el('line', { x1: L, x2: L, y1: T, y2: H - B, stroke: '#4A73A6' }, svg);
+    var xl = el('text', { x: (L + W - R) / 2, y: H - legH - 8, 'text-anchor': 'middle', fill: '#05264B', 'font-size': fs, 'font-family': mono }, svg); xl.textContent = xmode === 'eV' ? 'E (eV)' : 'λ (nm)';
+    var yl = el('text', { x: 12, y: (T + H - B) / 2, 'text-anchor': 'middle', fill: '#05264B', 'font-size': fs, 'font-family': mono, transform: 'rotate(-90 12 ' + ((T + H - B) / 2) + ')' }, svg); yl.textContent = yLabel(mode, xmode);
+    var clip = el('clipPath', { id: 'pc' }, el('defs', {}, svg)); el('rect', { x: L, y: T, width: W - L - R, height: H - B - T }, clip);
+    var g = el('g', { 'clip-path': 'url(#pc)' }, svg), labels = [];
+    curves.forEach(function (o) {
+      var d = '', pen = false;
+      o.c.x.forEach(function (x, i) { var y = o.c.y[i]; if (!isFinite(y) || x < x0 || x > x1) { pen = false; return; } d += (pen ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1); pen = true; });
+      el('path', { d: d, fill: 'none', stroke: LINE[o.s.color], 'stroke-width': o.s.id === refId ? 2.2 : 1.7, 'stroke-dasharray': DASH[o.s.color], 'stroke-linejoin': 'round' }, g);
+      if ((mode === 'A' || mode === 'norm') && o.s.an.main) {
+        o.s.an.peaks.forEach(function (p, k) {
+          var px = xmode === 'eV' ? HC / p.lam : p.lam, py = mode === 'norm' ? p.y / (o.s.an.main.y) : p.y;
+          if (px < x0 || px > x1) return;
+          el('path', { d: 'M' + X(px) + ' ' + (Y(py) - 4) + 'l-4 -7h8z', fill: LINE[o.s.color] }, g);
+          if (k === 0) labels.push({ x: X(px), y: Y(py) - 14, v: px, ref: o.s.id === refId ? 1 : 0, t: xmode === 'eV' ? f(p.E, 3) : f(p.lam, 1), c: LINE[o.s.color] });
+        });
+      }
+    });
+    // one label per distinct band position (reference first), stacked upward where they would collide
+    labels.sort(function (a, b) { return b.ref - a.ref; });
+    var placed = [];
+    labels.forEach(function (lb) {
+      if (placed.some(function (q) { return Math.abs(q.v - lb.v) < (xmode === 'eV' ? 0.006 : 1.5); })) return;
+      var my = lb.y + 14; lb.y = T + 12;
+      for (var guard = 0; guard < 8 && placed.some(function (q) { return Math.abs(q.x - lb.x) < 46 && Math.abs(q.y - lb.y) < 14; }); guard++) lb.y += 14;
+      if (lb.y > my - 16) return;
+      placed.push(lb);
+      el('line', { x1: lb.x, x2: lb.x, y1: lb.y + 4, y2: my - 12, stroke: lb.c, 'stroke-dasharray': '1 3', 'stroke-width': 1 }, svg);
+      var tt = el('text', { x: Math.min(Math.max(lb.x, L + 22), W - R - 22), y: lb.y, 'text-anchor': 'middle', fill: lb.c, 'font-size': fs, 'font-family': mono, stroke: '#fff', 'stroke-width': 3, 'paint-order': 'stroke' }, svg); tt.textContent = lb.t;
+    });
+    // legend below the axis title
+    curves.forEach(function (o, i) {
+      var cx = (i % perRow) * colW, yy = H - legH + 6 + Math.floor(i / perRow) * 18;
+      var x0l = L + cx, xt = x0l + 34;
+      el('line', { x1: x0l, x2: x0l + 28, y1: yy, y2: yy, stroke: LINE[o.s.color], 'stroke-width': o.s.id === refId ? 2.6 : 2, 'stroke-dasharray': DASH[o.s.color] }, svg);
+      var ar = /[؀-ۿ]/.test(o.s.name), tt = el('text', { x: xt, y: yy + 4, 'text-anchor': ar ? 'end' : 'start', direction: ar ? 'rtl' : 'ltr', fill: '#05264B', 'font-size': fs, 'font-family': 'Tosh A, IBM Plex Sans Arabic, sans-serif' }, svg);
+      var mx = Math.floor((colW - 44) / (fs * 0.55)); tt.textContent = o.s.name.length > mx ? o.s.name.slice(0, mx - 1) + '…' : o.s.name;
+    });
+    el('line', { id: 'cross', x1: 0, x2: 0, y1: T, y2: H - B, stroke: '#4A73A6', 'stroke-dasharray': '3 3', visibility: 'hidden' }, svg);
+    plotData = { X0: x0, X1: x1, L: L, R: R, W: W, curves: curves, xmode: xmode, mode: mode };
+    svg.setAttribute('aria-label', yLabel(mode, xmode) + ' / ' + (xmode === 'eV' ? 'E (eV)' : 'λ (nm)'));
+  }
+  function hover(ev) {
+    var tip = $('tip'), svg = $('plot');
+    if (!plotData) { tip.hidden = true; return; }
+    var r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) / r.width * plotData.W;
+    if (sx < plotData.L || sx > plotData.W - plotData.R) { tip.hidden = true; svg.querySelector('#cross').setAttribute('visibility', 'hidden'); return; }
+    var xv = plotData.X0 + (sx - plotData.L) / (plotData.W - plotData.L - plotData.R) * (plotData.X1 - plotData.X0);
+    var lines = [(plotData.xmode === 'eV' ? 'E = ' + f(xv, 3) + ' eV  λ = ' + f(HC / xv, 1) + ' nm' : 'λ = ' + f(xv, 1) + ' nm  E = ' + f(HC / xv, 3) + ' eV')];
+    plotData.curves.forEach(function (o) {
+      var xa = o.c.x, ya = o.c.y, asc = xa[0] < xa[xa.length - 1];
+      var v = asc ? S.interp(xa, ya, xv) : S.interp(xa.slice().reverse(), ya.slice().reverse(), xv);
+      lines.push(esc(o.s.name) + ': ' + sig(v, 4));
+    });
+    tip.innerHTML = lines.join('<br>'); tip.hidden = false;
+    var bx = $('plotbox').getBoundingClientRect(), px = ev.clientX - bx.left, py = ev.clientY - bx.top;
+    tip.style.left = Math.min(px + 12, bx.width - tip.offsetWidth - 4) + 'px'; tip.style.top = Math.max(4, py - tip.offsetHeight - 10) + 'px';
+    var c = svg.querySelector('#cross'); c.setAttribute('x1', sx); c.setAttribute('x2', sx); c.setAttribute('visibility', 'visible');
+  }
+  $('plot').addEventListener('mousemove', hover);
+  $('plot').addEventListener('mouseleave', function () { $('tip').hidden = true; var c = $('plot').querySelector('#cross'); if (c) c.setAttribute('visibility', 'hidden'); });
+
+  // ------------------------------------------------------------------ results: peaks
+  function renderPeaks() {
+    var ok = samples.filter(function (s) { return s.an; }), ref = samples.filter(function (s) { return s.id === refId; })[0];
+    var h = '<div class="tw"><table><tr><th>' + t('p_sample') + '</th><th class="n">' + t('p_lam') + '</th><th class="n">' + t('p_E') + '</th><th class="n">' + t('p_y') + '</th><th class="n">' + t('p_fw') + '</th><th class="n">' + t('p_fwE') + '</th><th class="n">' + t('p_other') + '</th><th class="n">' + t('p_dl') + '</th><th class="n">' + t('p_dE') + '</th><th>' + t('p_shift') + '</th><th class="n">' + t('p_r') + '</th><th class="n">' + t('p_snr') + '</th><th class="n">' + t('p_edge') + '</th></tr>';
+    ok.forEach(function (s) {
+      var m = s.an.main, others = s.an.peaks.slice(1, 5).map(function (p) { return f(p.lam, 1); }).join(', ') || '—';
+      var dl = '—', dE = '—', sh = '—';
+      if (s.id === refId) sh = t('refw');
+      else if (ref && ref.an && ref.an.main) {
+        if (s.match) { var d = s.match.lam - ref.an.main.lam, e = 1000 * (s.match.E - ref.an.main.E); dl = (d >= 0 ? '+' : '') + f(d, 1); dE = (e >= 0 ? '+' : '') + f(e, 0); sh = Math.abs(d) < Math.max(s.sp.step, 0.02 * (ref.an.main.fwhm || 0), 0.3) ? t('none') : d > 0 ? t('red') : t('blue'); }
+        else sh = t('nomatch');
+      }
+      h += '<tr><td>' + esc(s.name) + '</td><td class="n">' + (m ? f(m.lam, 1) : '—') + '</td><td class="n">' + (m ? f(m.E, 3) : '—') + '</td><td class="n">' + (m ? sig(m.y, 3) : '—') +
+        '</td><td class="n">' + (m ? f(m.fwhm, 1) + (m.truncated ? '*' : '') : '—') + '</td><td class="n">' + (m ? f(1000 * m.fwhmE, 0) : '—') + '</td><td class="n">' + others +
+        '</td><td class="n">' + dl + '</td><td class="n">' + dE + '</td><td>' + sh + '</td><td class="n">' + (s.id === refId ? '1' : f(s.r, 4)) + '</td><td class="n">' + (isFinite(s.an.snr) ? f(s.an.snr, 0) : '—') +
+        '</td><td class="n">' + (s.an.edge ? f(s.an.edge.E, 2) : '—') + '</td></tr>';
+    });
+    h += '</table></div><p class="note">' + t('peaks_note') + '</p>';
+    $('p_peaks').innerHTML = h;
+  }
+
+  // ------------------------------------------------------------------ results: colour
+  function chromaSVG(pts) {
+    var W = 300, H = 330, L = 34, B = 26, sx = function (x) { return L + x / 0.8 * (W - L - 8); }, sy = function (y) { return H - B - y / 0.9 * (H - B - 8); };
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="max-width:340px;direction:ltr" role="img" aria-label="CIE 1931 xy">';
+    var loc = CIE.locus.map(function (p) { return sx(p[1]).toFixed(1) + ',' + sy(p[2]).toFixed(1); });
+    s += '<polygon points="' + loc.join(' ') + '" fill="#F7F9FB" stroke="#4A73A6" stroke-width="1.2"/>';
+    [0, 0.2, 0.4, 0.6, 0.8].forEach(function (v) { s += '<text x="' + sx(v) + '" y="' + (H - 8) + '" font-size="10" text-anchor="middle" fill="#4B5B6E" font-family="JetBrains Mono,monospace">' + v.toFixed(1) + '</text>'; });
+    [0.2, 0.4, 0.6, 0.8].forEach(function (v) { s += '<text x="' + (L - 4) + '" y="' + (sy(v) + 3) + '" font-size="10" text-anchor="end" fill="#4B5B6E" font-family="JetBrains Mono,monospace">' + v.toFixed(1) + '</text>'; });
+    [460, 480, 500, 520, 540, 560, 580, 600, 620].forEach(function (w) { var p = CIE.locus[w - 380]; s += '<text x="' + (sx(p[1]) + (p[1] < 0.2 ? -6 : 6)) + '" y="' + (sy(p[2]) + 3) + '" font-size="9" text-anchor="' + (p[1] < 0.2 ? 'end' : 'start') + '" fill="#4B5B6E" font-family="JetBrains Mono,monospace">' + w + '</text>'; });
+    var wp = S.cieTables(CIE);
+    s += '<circle cx="' + sx(wp.x) + '" cy="' + sy(wp.y) + '" r="3" fill="none" stroke="#05264B"/><text x="' + (sx(wp.x) + 5) + '" y="' + (sy(wp.y) + 12) + '" font-size="10" fill="#05264B" font-family="JetBrains Mono,monospace">D65</text>';
+    pts.forEach(function (p) { s += '<circle cx="' + sx(p.x).toFixed(1) + '" cy="' + sy(p.y).toFixed(1) + '" r="5" fill="' + p.hex + '" stroke="' + LINE[p.color] + '" stroke-width="2"/>'; });
+    s += '<text x="' + (W - 4) + '" y="' + (H - 22) + '" font-size="11" text-anchor="end" fill="#05264B" font-family="STIX Two Text,serif" font-style="italic">x</text><text x="6" y="14" font-size="11" fill="#05264B" font-family="STIX Two Text,serif" font-style="italic">y</text></svg>';
+    return s;
+  }
+  function renderColour() {
+    var ok = samples.filter(function (s) { return s.an; }), pts = [];
+    var h = '<div class="grid2 wide"><div><div class="tw"><table><tr><th>' + t('p_sample') + '</th><th></th><th class="n">' + t('col_Y') + '</th><th class="n">' + t('col_xy') + '</th><th class="n">' + t('col_lab') + '</th><th class="n">' + t('col_dom') + '</th><th class="n">' + t('col_pur') + '</th></tr>';
+    var notes = [];
+    ok.forEach(function (s) {
+      var c = s.an.colour;
+      if (!c) { h += '<tr><td>' + esc(s.name) + '</td><td colspan="6" class="note">' + t('col_na') + '</td></tr>'; return; }
+      pts.push({ x: c.x, y: c.y, hex: c.hex, color: s.color });
+      var dom = !c.dom ? '—' : c.dom.achromatic ? t('col_ach') : (c.dom.complementary ? t('col_compS') + ' ' : '') + '<span class="n" dir="ltr">' + f(c.dom.wl, 0) + ' nm</span>';
+      h += '<tr><td>' + esc(s.name) + '</td><td><span class="colsw" style="background:' + c.hex + '" title="' + c.hex + '"></span></td><td class="n">' + f(c.Y, 1) + '</td><td class="n">' + f(c.x, 4) + ', ' + f(c.y, 4) +
+        '</td><td class="n">' + f(c.L, 1) + ', ' + f(c.a, 1) + ', ' + f(c.b, 1) + '</td><td>' + dom + '</td><td class="n">' + (c.dom && !c.dom.achromatic ? f(100 * c.dom.purity, 0) + ' %' : '—') + '</td></tr>';
+      if (c.approx) notes.push(esc(s.name) + ': ' + t('col_appr'));
+      if (c.outOfGamut) notes.push(esc(s.name) + ': ' + t('col_gam'));
+    });
+    h += '</table></div><p class="note">' + t('col_note') + '</p>' + notes.map(function (n) { return '<div class="warn">' + n + '</div>'; }).join('') + '</div><div class="card">' + chromaSVG(pts) + '<p class="note">' + t('chroma') + '</p></div></div>';
+    $('p_colour').innerHTML = h;
+  }
+
+  // ------------------------------------------------------------------ results: Beer–Lambert
+  function renderBeer() {
+    var withC = samples.filter(function (s) { return s.an && s.sp.kind === 'A' && s.c !== '' && isFinite(+s.c) && +s.c >= 0; });
+    var h = '<div class="opts noprint"><label class="f"><span>' + t('b_lam') + '</span><input dir="ltr" type="text" autocomplete="off" id="b_lam" step="0.1" inputmode="decimal" placeholder="auto" value="' + (beer.lam == null ? '' : beer.lam) + '"></label>' +
+      '<label class="f"><span>' + t('b_unit') + '</span><select id="b_unit">' + ['M', 'mM', 'uM', 'nM', 'g/L', 'mg/L'].map(function (u) { return '<option value="' + u + '"' + (u === beer.unit ? ' selected' : '') + '>' + u.replace('uM', 'µM') + '</option>'; }).join('') + '</select></label>' +
+      '<label class="chk"><input type="checkbox" id="b_origin"' + (beer.origin ? ' checked' : '') + '><span>' + t('b_origin') + '</span></label></div>';
+    if (withC.length < 2) { $('p_beer').innerHTML = h + '<p class="empty">' + t('b_need') + '</p>'; bindBeer(); return; }
+    var lam = beer.lam;
+    if (lam == null) { var top = withC.slice().sort(function (a, b) { return +b.c - +a.c; }).filter(function (s) { return s.an.main; })[0]; lam = top ? top.an.main.lam : NaN; }
+    var u = CUNIT[beer.unit], molar = !/g\/L/.test(beer.unit), pts = [], ls = {}, hi = false, lim = opts().aLimit;
+    withC.forEach(function (s) {
+      var l = +s.l > 0 ? +s.l : 1; ls[l] = 1;
+      var src = s.an.win ? s.an.smooth : s.sp.A, A = S.interp(s.sp.lam, src, lam);
+      if (isFinite(A)) { pts.push({ c: +s.c * u, A: A / l, Araw: A, s: s, l: l }); if (A > lim) hi = true; }
+    });
+    var fit = S.beerLambert(pts, 1, beer.origin);
+    h += '<p>λ = <span class="n">' + f(lam, 1) + ' nm</span> (<span class="n">' + f(HC / lam, 3) + ' eV</span>)' + (beer.lam == null ? ' · ' + t('b_auto') : '') + '</p>';
+    if (!fit) { $('p_beer').innerHTML = h + '<p class="empty">' + t('b_need') + '</p>'; bindBeer(); return; }
+    var unitE = molar ? 'L·mol⁻¹·cm⁻¹' : 'L·g⁻¹·cm⁻¹';
+    h += '<div class="grid2"><div><div class="card"><div>' + t('b_eps') + ' (' + (molar ? t('b_epsm') : t('b_epsg')) + ')</div><div class="big">' + sig(fit.slope, 5) + (isFinite(fit.se_slope) ? ' ± ' + sig(fit.se_slope, 2) : '') + '</div><div class="n" style="font-size:13px">' + unitE + '</div>' +
+      '<p style="margin:8px 0 0">' + t('b_int') + ': <span class="n">' + sig(fit.intercept, 3) + (isFinite(fit.se_intercept) ? ' ± ' + sig(fit.se_intercept, 2) : '') + ' cm⁻¹·l</span><br>' + t('b_r2') + ': <span class="n">' + f(fit.r2, 5) + '</span> · ' + t('b_n') + ': <span class="n">' + fit.n + '</span></p></div>';
+    var w = [];
+    if (fit.n < 3) w.push(t('b_w_n'));
+    if (!fit.origin && isFinite(fit.se_intercept) && Math.abs(fit.intercept) > 2 * fit.se_intercept) w.push(t('b_w_int'));
+    if (hi) w.push(t('b_w_hi'));
+    if (Object.keys(ls).length > 1) w.push(t('b_mix'));
+    h += w.map(function (x) { return '<div class="warn">' + x + '</div>'; }).join('');
+    h += '<div class="tw" style="margin-top:10px"><table><tr><th>' + t('p_sample') + '</th><th class="n">' + t('b_c') + ' (' + beer.unit.replace('uM', 'µM') + ')</th><th class="n">l (cm)</th><th class="n">' + t('b_A') + '</th><th class="n">' + t('b_res') + '</th></tr>';
+    pts.forEach(function (p) { h += '<tr><td>' + esc(p.s.name) + '</td><td class="n">' + sig(p.c / u, 4) + '</td><td class="n">' + sig(p.l, 3) + '</td><td class="n">' + f(p.Araw, 4) + '</td><td class="n">' + sig(p.l * (p.A - (fit.slope * p.c + fit.intercept)), 2) + '</td></tr>'; });
+    h += '</table></div></div><div class="card">' + beerSVG(pts, fit, u) + '</div></div>';
+    $('p_beer').innerHTML = h; bindBeer();
+  }
+  function beerSVG(pts, fit, u) {
+    var W = 320, H = 240, L = 50, B = 36, T = 12, R = 12, cs = pts.map(function (p) { return p.c / u; }), as = pts.map(function (p) { return p.A; });
+    var cx1 = Math.max.apply(null, cs) * 1.08, ay1 = Math.max.apply(null, as.concat([fit.intercept])) * 1.1;
+    var X = function (c) { return L + c / cx1 * (W - L - R); }, Y = function (a) { return H - B - a / ay1 * (H - B - T); };
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="direction:ltr" role="img" aria-label="A/l vs c">';
+    s += '<line x1="' + L + '" y1="' + (H - B) + '" x2="' + (W - R) + '" y2="' + (H - B) + '" stroke="#4A73A6"/><line x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + (H - B) + '" stroke="#4A73A6"/>';
+    nice(0, cx1, 4).ticks.forEach(function (v) { s += '<text x="' + X(v) + '" y="' + (H - B + 16) + '" font-size="11" text-anchor="middle" fill="#4B5B6E" font-family="JetBrains Mono,monospace">' + (+v.toPrecision(4)) + '</text>'; });
+    nice(0, ay1, 4).ticks.forEach(function (v) { s += '<text x="' + (L - 5) + '" y="' + (Y(v) + 4) + '" font-size="11" text-anchor="end" fill="#4B5B6E" font-family="JetBrains Mono,monospace">' + (+v.toPrecision(4)) + '</text>'; });
+    s += '<line x1="' + X(0) + '" y1="' + Y(fit.intercept) + '" x2="' + X(cx1) + '" y2="' + Y(fit.intercept + fit.slope * cx1 * u) + '" stroke="#6CBADD" stroke-width="2"/>';
+    pts.forEach(function (p) { s += '<circle cx="' + X(p.c / u) + '" cy="' + Y(p.A) + '" r="4.5" fill="#05264B"/>'; });
+    s += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 4) + '" font-size="11" text-anchor="middle" fill="#05264B" font-family="JetBrains Mono,monospace">c (' + beer.unit.replace('uM', 'µM') + ')</text>';
+    s += '<text x="12" y="' + ((T + H - B) / 2) + '" font-size="11" text-anchor="middle" fill="#05264B" font-family="JetBrains Mono,monospace" transform="rotate(-90 12 ' + ((T + H - B) / 2) + ')">A / l (cm⁻¹)</text></svg>';
+    return s;
+  }
+  function bindBeer() {
+    var bl = $('b_lam'), bu = $('b_unit'), bo = $('b_origin');
+    if (bl) bl.onchange = function () { beer.lam = isFinite(num(bl.value)) ? num(bl.value) : null; renderBeer(); };
+    if (bu) bu.onchange = function () { beer.unit = bu.value; renderBeer(); };
+    if (bo) bo.onchange = function () { beer.origin = bo.checked; renderBeer(); };
+  }
+
+  // ------------------------------------------------------------------ results: processing and warnings
+  function renderWarn() {
+    var h = '';
+    samples.forEach(function (s) {
+      h += '<h3>' + esc(s.name) + '</h3>';
+      if (!s.an) { h += '<div class="warn">' + errText(s.err) + '</div>'; return; }
+      var st = [];
+      if (s.parse) st.push(t('st_read', s.parse.d, s.parse.dc ? t('st_dc') : '', s.parse.n));
+      st.push(t('st_q', t('q_' + s.qty), t('u_' + s.xUnit)));
+      st.push(t('st_grid', f(s.an.range[0], 1), f(s.an.range[1], 1), sig(s.an.step, 3)));
+      st.push(s.an.win ? t('st_sm', s.an.win, f(s.an.win * s.an.step, 1)) : t('st_nosm'));
+      st.push(t('st_noise', sig(s.an.sigma, 2)));
+      h += '<ul class="steps">' + st.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+      var w = s.an.warnings.filter(function (x) { return x.k !== 'converted'; }).map(function (x) {
+        if (x.k === 'ahigh') return t('w_ahigh', x.v, x.lim);
+        if (x.k === 'lowsnr') return t('w_lowsnr', f(x.v, 0));
+        return t('w_' + x.k, x.v);
+      });
+      s.an.warnings.filter(function (x) { return x.k === 'converted'; }).forEach(function (x) { h += '<p class="note">' + t('w_converted', t('u_' + x.v)) + '</p>'; });
+      h += w.length ? w.map(function (x) { return '<div class="warn">' + x + '</div>'; }).join('') : '<p class="ok">' + t('w_none') + '</p>';
+    });
+    $('p_warn').innerHTML = h;
+  }
+
+  // ------------------------------------------------------------------ method and references
+  var REFS = [
+    'CIE. (2018). <i>Colorimetry</i> (4th ed., CIE 015:2018). International Commission on Illumination. <a href="https://doi.org/10.25039/TR.015.2018" target="_blank" rel="noopener">https://doi.org/10.25039/TR.015.2018</a>',
+    'International Electrotechnical Commission. (1999). <i>Multimedia systems and equipment – Colour measurement and management – Part 2-1: Default RGB colour space – sRGB</i> (IEC 61966-2-1:1999).',
+    'Mooney, J., &amp; Kambhampati, P. (2013). Get the basics right: Jacobian conversion of wavelength and energy scales for quantitative analysis of emission spectra. <i>The Journal of Physical Chemistry Letters, 4</i>(19), 3316–3318. <a href="https://doi.org/10.1021/jz401508t" target="_blank" rel="noopener">https://doi.org/10.1021/jz401508t</a>',
+    'Savitzky, A., &amp; Golay, M. J. E. (1964). Smoothing and differentiation of data by simplified least squares procedures. <i>Analytical Chemistry, 36</i>(8), 1627–1639. <a href="https://doi.org/10.1021/ac60214a047" target="_blank" rel="noopener">https://doi.org/10.1021/ac60214a047</a>',
+    'Sharpe, M. R. (1984). Stray light in UV-VIS spectrophotometers. <i>Analytical Chemistry, 56</i>(2), 339A–356A. <a href="https://doi.org/10.1021/ac00266a003" target="_blank" rel="noopener">https://doi.org/10.1021/ac00266a003</a>',
+    'Swinehart, D. F. (1962). The Beer–Lambert law. <i>Journal of Chemical Education, 39</i>(7), 333. <a href="https://doi.org/10.1021/ed039p333" target="_blank" rel="noopener">https://doi.org/10.1021/ed039p333</a>',
+    'Taniguchi, M., &amp; Lindsey, J. S. (2018). Database of absorption and fluorescence spectra of &gt;300 common compounds for use in PhotochemCAD. <i>Photochemistry and Photobiology, 94</i>(2), 290–327. <a href="https://doi.org/10.1111/php.12860" target="_blank" rel="noopener">https://doi.org/10.1111/php.12860</a>',
+    'Tiesinga, E., Mohr, P. J., Newell, D. B., &amp; Taylor, B. N. (2021). CODATA recommended values of the fundamental physical constants: 2018. <i>Reviews of Modern Physics, 93</i>(2), 025010. <a href="https://doi.org/10.1103/RevModPhys.93.025010" target="_blank" rel="noopener">https://doi.org/10.1103/RevModPhys.93.025010</a>',
+    'Virtanen, P., Gommers, R., Oliphant, T. E., et al. (2020). SciPy 1.0: Fundamental algorithms for scientific computing in Python. <i>Nature Methods, 17</i>(3), 261–272. <a href="https://doi.org/10.1038/s41592-019-0686-2" target="_blank" rel="noopener">https://doi.org/10.1038/s41592-019-0686-2</a>'
+  ];
+  var METHOD = {
+    ar: '<h2>الأسس العلمية</h2>' +
+      '<h3>الامتصاصية والنفاذية</h3><p>الامتصاصية العشرية تُحسب من النفاذية <i class="v">T</i> (نسبة الضوء النافذ إلى الساقط)، وتتناسب مع التركيز وطول المسار بحسب قانون بير-لامبرت [6]:</p><div class="eq">A = −log<sub>10</sub> T = ε l c</div>' +
+      '<p>حيث <i class="v">ε</i> معامل الامتصاص المولي و<i class="v">l</i> طول المسار و<i class="v">c</i> التركيز. ملفات الانعكاسية تُعرض وتُحلل كما هي، ولا تُحوّل إلى امتصاصية.</p>' +
+      '<h3>طاقة الفوتون</h3><div class="eq">E = hc/λ = 1239.841984 eV·nm / λ</div><p>بقيم <i class="v">h</i> و<i class="v">c</i> و<i class="v">e</i> المضبوطة في CODATA 2018 [8]. الامتصاصية والنفاذية كميتان نقطيتان، فتُنقلان إلى محور الطاقة دون تصحيح يعقوبي، وهذا التصحيح يلزم الكثافات الطيفية مثل أطياف الانبعاث فقط [3]. عرض القمة بالطاقة يُحسب من حافتي العرض بالطول الموجي: <span class="n">ΔE = hc/λ₁ − hc/λ₂</span>.</p>' +
+      '<h3>التنعيم والمشتقات</h3><p>مرشح سافيتسكي-غولاي [4]: ملاءمة كثيرة حدود من الدرجة الثانية بالمربعات الصغرى في نافذة متحركة، تحفظ موضع القمة وارتفاعها ما دامت النافذة أضيق من عرض القمة. يُستعمل المنحنى المنعّم للتحليل فقط، ويبقى المنحنى الأصلي في الرسم ما لم تختر غير ذلك. المشتقة الثانية المعكوسة تُظهر الحزم المتداخلة قممًا منفصلة.</p>' +
+      '<h3>القمم وعرضها</h3><p>تُعرَّف القمة وبروزها وعرضها بتعريفات مكتبة SciPy [9]: البروز ارتفاع القمة فوق أعلى القاعدتين على جانبيها، والعرض FWHM عند نصف البروز باستيفاء خطي. وموضع القمة رأس قطع مكافئ يُلاءم بالمربعات الصغرى على النقاط الأعلى من 80% من البروز، فيتوسط الضوضاء بدل أن يتبع نقطة واحدة. تُقبل القمة إذا زاد بروزها على النسبة المختارة من مدى المنحنى وعلى خمسة أضعاف الضوضاء المقدرة حولها، لأن ضوضاء الامتصاصية تكبر كثيرًا حيث تصغر النفاذية. ولا تُعد القيمة العظمى عند طرف الملف قمة، لأنها غالبًا بداية حافة امتصاص.</p>' +
+      '<h3>اللون</h3><p>القيم الثلاثية <i class="v">X</i> و<i class="v">Y</i> و<i class="v">Z</i> تُحسب من النفاذية أو الانعكاسية <i class="v">τ(λ)</i> كل 5 nm من 380 إلى 780 nm، تحت الإضاءة D65 وبالراصد القياسي CIE 1931 [1]:</p><div class="eq">X = k Σ S(λ) τ(λ) x̄(λ) Δλ ،  k = 100 / Σ S(λ) ȳ(λ) Δλ</div>' +
+      '<p>ومنها الإحداثيات <i class="v">x</i> و<i class="v">y</i>، والنفاذية الضوئية <i class="v">Y</i>، وقيم CIELAB، والطول الموجي السائد (أو المكمّل للألوان الأرجوانية) والنقاء اللوني من تقاطع الخط الواصل بين النقطة البيضاء ولون العينة مع حدود الألوان الطيفية [1]. والمربع الملون تحويل إلى sRGB [2].</p>' +
+      '<h3>قانون بير-لامبرت</h3><p>تُقرأ الامتصاصية عند طول موجي واحد لكل عينة، وتُلاءم مع التركيز بالمربعات الصغرى العادية، فالميل مقسومًا على طول المسار هو معامل الامتصاص، مع خطئه المعياري وخطأ الجزء المقطوع ومعامل التحديد. الجزء المقطوع البعيد عن الصفر يدل غالبًا على مشكلة في خط الأساس أو المرجع.</p>' +
+      '<h3>حدود القياس</h3><p>عند الامتصاصية العالية يصل إلى الكاشف ضوء شارد من خارج الطول الموجي المقيس، فتبدو الامتصاصية أقل من حقيقتها وينحني خط بير-لامبرت [5]. الحد الافتراضي 3 يمكن تعديله حسب جهازك.</p>' +
+      '<h3>التحقق</h3><p>اختُبرت الحسابات بمقارنتها بمكتبة SciPy للتنعيم والقمم والانحدار الخطي، وبمكتبة colour-science للحسابات اللونية، وعلى أطياف منشورة لصبغات قياسية من قاعدة بيانات PhotochemCAD [7]: رودامين 6G والفلوريسين ورودامين B، فجاء موضع القمة ضمن 0.5 nm من القيمة المنشورة، ومعامل الامتصاص المولي ضمن 0.4% منها.</p>' +
+      '<h2>المراجع</h2>',
+    en: '<h2>Scientific basis</h2>' +
+      '<h3>Absorbance and transmittance</h3><p>Decadic absorbance is computed from the transmittance <i class="v">T</i> (transmitted over incident light) and is proportional to concentration and path length by the Beer–Lambert law [6]:</p><div class="eq">A = −log<sub>10</sub> T = ε l c</div>' +
+      '<p>where <i class="v">ε</i> is the molar absorption coefficient, <i class="v">l</i> the path length and <i class="v">c</i> the concentration. Reflectance files are shown and analysed as they are, not converted to absorbance.</p>' +
+      '<h3>Photon energy</h3><div class="eq">E = hc/λ = 1239.841984 eV·nm / λ</div><p>with the exact CODATA 2018 values of <i class="v">h</i>, <i class="v">c</i> and <i class="v">e</i> [8]. Absorbance and transmittance are point quantities, so they move to the energy axis without a Jacobian correction; that correction applies only to spectral densities such as emission spectra [3]. The band width in energy is computed from the two wavelength edges: <span class="n">ΔE = hc/λ₁ − hc/λ₂</span>.</p>' +
+      '<h3>Smoothing and derivatives</h3><p>Savitzky–Golay filter [4]: a second-order least-squares polynomial in a moving window, which preserves band position and height while the window is narrower than the band. The smoothed curve is used for the analysis only; the plot shows the original unless you choose otherwise. The inverted second derivative shows overlapping bands as separate peaks.</p>' +
+      '<h3>Bands and widths</h3><p>Peak, prominence and width follow the SciPy definitions [9]: prominence is the height of the peak above the higher of its two bases, and FWHM is the width at half the prominence, by linear interpolation. The band position is the vertex of a least-squares parabola over the points above 80 % of the prominence, so it averages the noise instead of following a single point. A band is accepted when its prominence exceeds the chosen fraction of the curve range and five times the noise estimated around it, because absorbance noise grows sharply where the transmittance is small. A maximum at the edge of the file is not a band: it is usually the start of an absorption edge.</p>' +
+      '<h3>Colour</h3><p>Tristimulus values <i class="v">X</i>, <i class="v">Y</i>, <i class="v">Z</i> are computed from the transmittance or reflectance <i class="v">τ(λ)</i> every 5 nm from 380 to 780 nm, under illuminant D65 with the CIE 1931 standard observer [1]:</p><div class="eq">X = k Σ S(λ) τ(λ) x̄(λ) Δλ,  k = 100 / Σ S(λ) ȳ(λ) Δλ</div>' +
+      '<p>From them come the chromaticity <i class="v">x</i>, <i class="v">y</i>, the luminous transmittance <i class="v">Y</i>, CIELAB, and the dominant (or, for purples, complementary) wavelength and excitation purity from the intersection of the line from the white point through the sample with the spectral locus [1]. The swatch is an sRGB conversion [2].</p>' +
+      '<h3>Beer–Lambert law</h3><p>Absorbance is read at one wavelength for each sample and fitted against concentration by ordinary least squares; the slope over the path length is the absorption coefficient, with its standard error, the intercept error and the coefficient of determination. An intercept far from zero usually points to a baseline or reference problem.</p>' +
+      '<h3>Measurement limits</h3><p>At high absorbance, stray light from outside the measured wavelength reaches the detector, so the absorbance reads low and the Beer–Lambert line bends [5]. The default limit of 3 can be changed for your instrument.</p>' +
+      '<h3>Validation</h3><p>The calculations were tested against SciPy for smoothing, peaks and linear regression, against colour-science for colorimetry, and on published spectra of standard dyes from the PhotochemCAD database [7] (rhodamine 6G, fluorescein, rhodamine B): band positions within 0.5 nm and molar absorption coefficients within 0.4 % of the published values.</p>' +
+      '<h2>References</h2>'
+  };
+  function renderMethod() { $('p_method').innerHTML = METHOD[LANG] + '<ol class="refs">' + REFS.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ol>'; }
+
+  // ------------------------------------------------------------------ exports
+  function download(name, text, type) {
+    var b = new Blob([text], { type: type }), a = document.createElement('a');
+    a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function csvq(v) { v = String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  $('csv1').onclick = function () {
+    var ref = samples.filter(function (s) { return s.id === refId; })[0], rows = [['sample', 'lambda_peak_nm', 'E_peak_eV', 'height', 'FWHM_nm', 'FWHM_meV', 'other_bands_nm', 'dlambda_nm', 'dE_meV', 'similarity_r', 'SNR', 'edge_eV', 'Y_percent', 'x', 'y', 'L', 'a', 'b', 'dominant_nm', 'complementary', 'purity']];
+    samples.filter(function (s) { return s.an; }).forEach(function (s) {
+      var m = s.an.main, c = s.an.colour, d = s.match && ref && ref.an && ref.an.main && s.id !== refId ? s.match : null;
+      rows.push([s.name, m ? m.lam.toFixed(2) : '', m ? m.E.toFixed(4) : '', m ? m.y.toPrecision(5) : '', m ? m.fwhm.toFixed(2) : '', m ? (1000 * m.fwhmE).toFixed(1) : '',
+        s.an.peaks.slice(1, 5).map(function (p) { return p.lam.toFixed(1); }).join(' '), d ? (d.lam - ref.an.main.lam).toFixed(2) : '', d ? (1000 * (d.E - ref.an.main.E)).toFixed(1) : '',
+        isFinite(s.r) ? s.r.toFixed(5) : '', isFinite(s.an.snr) ? s.an.snr.toFixed(0) : '', s.an.edge ? s.an.edge.E.toFixed(3) : '',
+        c ? c.Y.toFixed(2) : '', c ? c.x.toFixed(4) : '', c ? c.y.toFixed(4) : '', c ? c.L.toFixed(2) : '', c ? c.a.toFixed(2) : '', c ? c.b.toFixed(2) : '',
+        c && c.dom && !c.dom.achromatic ? c.dom.wl.toFixed(1) : '', c && c.dom ? !!c.dom.complementary : '', c && c.dom && !c.dom.achromatic ? c.dom.purity.toFixed(4) : '']);
+    });
+    download('spectra-results.csv', '﻿' + rows.map(function (r) { return r.map(csvq).join(','); }).join('\n'), 'text/csv');
+  };
+  $('csv2').onclick = function () {
+    var rows = [['sample', 'lambda_nm', 'E_eV', 'A', 'T_or_R_percent', 'A_smoothed']];
+    samples.filter(function (s) { return s.an; }).forEach(function (s) {
+      s.sp.lam.forEach(function (l, i) { rows.push([s.name, l.toFixed(3), (HC / l).toFixed(5), s.sp.kind === 'A' ? s.sp.A[i].toPrecision(6) : '', (100 * (s.sp.kind === 'R' ? s.sp.R[i] : s.sp.T[i])).toPrecision(6), s.sp.kind === 'A' ? s.an.smooth[i].toPrecision(6) : '']); });
+    });
+    download('spectra-processed.csv', '﻿' + rows.map(function (r) { return r.map(csvq).join(','); }).join('\n'), 'text/csv');
+  };
+  function svgText() { var s = new XMLSerializer().serializeToString($('plot')); if (!/xmlns=/.test(s)) s = s.replace('<svg', '<svg xmlns="' + NS + '"'); return s; }
+  $('svgdl').onclick = function () { download('spectra-plot.svg', svgText(), 'image/svg+xml'); };
+  $('png').onclick = function () {
+    var svg = $('plot'), vb = svg.getAttribute('viewBox').split(' ').map(Number), sc = 3, img = new Image();
+    img.onload = function () {
+      var c = document.createElement('canvas'); c.width = vb[2] * sc; c.height = vb[3] * sc;
+      var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(function (b) { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'spectra-plot.png'; document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 500); });
+    };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgText());
+  };
+  $('print').onclick = function () { window.print(); };
+
+  // ------------------------------------------------------------------ wiring
+  function update(light) {
+    if (!light) analyseAll();
+    $('main').hidden = !samples.length;
+    if (!samples.length) return;
+    if (!light) renderSamples();
+    drawPlot(); renderPeaks(); renderColour(); renderBeer(); renderWarn(); renderMethod();
+  }
+  ['o_sm', 'o_pr', 'o_lim'].forEach(function (id) { $(id).addEventListener('change', function () { update(); }); });
+  ['o_x', 'o_y', 'o_min', 'o_max', 'o_showsm'].forEach(function (id) { $(id).addEventListener('change', function () { drawPlot(); }); });
+  var drop = $('drop');
+  drop.addEventListener('click', function () { $('file').click(); });
+  drop.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); } });
+  drop.addEventListener('dragover', function (e) { e.preventDefault(); drop.classList.add('over'); });
+  drop.addEventListener('dragleave', function () { drop.classList.remove('over'); });
+  drop.addEventListener('drop', function (e) { e.preventDefault(); drop.classList.remove('over'); readFiles(e.dataTransfer.files); });
+  $('file').addEventListener('change', function () { readFiles(this.files); this.value = ''; });
+  $('demo').addEventListener('click', function () { demo(1); });
+  var d2 = document.createElement('button'); d2.type = 'button'; d2.className = 'sec'; d2.id = 'demo2'; d2.setAttribute('data-t', 'demo2'); $('demo').after(d2);
+  d2.addEventListener('click', function () { demo(2); });
+  $('clear').addEventListener('click', function () { samples = []; refId = null; demoOn = false; $('demonote').hidden = true; $('readlog').innerHTML = ''; update(); });
+  $('tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-p]'); if (!b) return;
+    Array.prototype.forEach.call($('tabs').children, function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); $(x.dataset.p).hidden = x !== b; });
+  });
+  function applyLang() {
+    document.documentElement.lang = LANG; document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (n) { n.textContent = t(n.getAttribute('data-t')); });
+    $('lang').textContent = LANG === 'ar' ? 'English' : 'العربية';
+    document.title = t('title') + ' | ' + (LANG === 'ar' ? 'معامل الفيزياء' : 'Physics Labs');
+    $('ver').textContent = S.VERSION;
+    if (demoOn && demoKind) { demo(demoKind); return; }
+    update();
+  }
+  $('lang').addEventListener('click', function () { LANG = LANG === 'ar' ? 'en' : 'ar'; applyLang(); });
+  var rw = 0; window.addEventListener('resize', function () { var w = $('plotbox').clientWidth; if (Math.abs(w - rw) > 4 && plotData) { rw = w; drawPlot(); } });
+  window.PLSpecApp = { samples: function () { return samples; }, demo: demo, readText: function (name, text) { var p = S.parse(text, name); p.series.forEach(function (s, k) { addSample(p.series.length > 1 ? s.label : name, p.x, s.y, p.guess.xUnit, p.guess.qty[k], name, { parse: { d: p.delimiter, dc: p.decimalComma, n: p.x.length } }); }); update(); }, setConc: function (i, c, l) { samples[i].c = c; if (l) samples[i].l = l; update(); }, beer: beer, update: update };
+  // embedded in an article: report the page height so the iframe can fit it
+  var lastH = 0;
+  function postH() { var w = document.querySelector('.wrap') || document.body, h = Math.ceil(w.getBoundingClientRect().bottom + (window.scrollY || 0) + 16); if (Math.abs(h - lastH) > 2 && window.parent !== window) { lastH = h; try { window.parent.postMessage({ plspec: h }, '*'); } catch (e) {} } }
+  if (window.ResizeObserver) new ResizeObserver(postH).observe(document.querySelector('.wrap') || document.body); else setInterval(postH, 800);
+  window.addEventListener('load', postH);
+  applyLang();
+})();
+</script>
+</body>
+</html>

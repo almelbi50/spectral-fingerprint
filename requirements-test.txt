@@ -1,0 +1,5 @@
+numpy
+scipy
+colour-science
+pytest
+playwright

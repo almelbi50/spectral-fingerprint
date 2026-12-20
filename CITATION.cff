@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Spectral Fingerprint"
+abstract: >-
+  Browser tool to compare spectrophotometer curves: bands, absorption edge, derivatives, Beer-Lambert fit and CIE colour.
+type: software
+license: MIT
+version: "2.0.0"
+date-released: "2026-11-27"
+authors:
+  - given-names: "Mohammd"
+    family-names: "Almelbi"
+  - name: "phy-lab.com"
+    website: "https://phy-lab.com"
+repository-code: "https://github.com/almelbi50/spectral-fingerprint"
+url: "https://phy-lab.com"
+keywords:
+  - spectrophotometry
+  - UV-Vis
+  - Beer-Lambert
+  - CIELAB
+  - peak detection
+  - Savitzky-Golay
